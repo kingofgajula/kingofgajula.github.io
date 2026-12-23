@@ -17,9 +17,12 @@
 @media(min-width:781px){.shop-quick{order:3;margin-left:0}.links a[href="store.html"]{display:none}}
 @media(max-width:780px){.header nav{gap:9px}.shop-quick{padding:9px 11px}.hero{padding-top:24px}.hero-inner{padding-top:28px}.actions .btn.shop-cta{flex:0 0 100%;white-space:normal}.menu{flex-shrink:0}.brand{flex-shrink:0;gap:8px}}
 @media(max-width:350px){.shop-quick{font-size:12px;padding:8px}.header nav{gap:6px}.brand{font-size:15px}}
+
+/* Store offer banner */
+.offer-banner{display:block;overflow:hidden;background:#165dd8;color:#fff;font-size:13px;font-weight:800;line-height:1.4;letter-spacing:.04em;text-decoration:none;padding:10px 0;border-bottom:1px solid #ffffff30;position:relative}.offer-track{display:flex;width:max-content;animation:shopOfferScroll 22s linear infinite;will-change:transform}.offer-group{display:flex;align-items:center;justify-content:space-around;gap:42px;min-width:100vw;flex:0 0 auto;padding-inline:21px}.offer-group span{white-space:nowrap}.offer-banner:hover .offer-track,.offer-banner:focus .offer-track{animation-play-state:paused}@keyframes shopOfferScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.offer-track{animation:none;width:100%;justify-content:center}.offer-group{min-width:0;padding:0 10px;flex:0 1 auto}.offer-group span:not(:first-child),.offer-group[aria-hidden=true]{display:none}}
 </style>
 </head>
-<body>
+<body><a class="offer-banner" href="store.html" aria-label="Flat 10% off on every product — shop now"><div class="offer-track"><div class="offer-group" aria-hidden="true"><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span></div><div class="offer-group" aria-hidden="true"><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span></div></div></a>
 <a href="#main" class="skip">Skip to content</a>
 <header class="header"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home"><span class="logo">GS</span> Saikrishna</a><a class="shop-quick" href="store.html" aria-label="Shop products">🛒 Shop</a><button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation">☰</button><div class="links" id="navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#shop">My Shop</a><a href="store.html">Products</a><a href="#contact">Contact</a></div></nav></header>
 <main id="main">
