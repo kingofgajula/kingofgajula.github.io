@@ -4,7 +4,7 @@
 
 /* Store offer banner */
 .offer-banner{display:block;overflow:hidden;background:#165dd8;color:#fff;font-size:13px;font-weight:800;line-height:1.4;letter-spacing:.04em;text-decoration:none;padding:10px 0;border-bottom:1px solid #ffffff30;position:relative}.offer-track{display:flex;width:max-content;animation:shopOfferScroll 22s linear infinite;will-change:transform}.offer-group{display:flex;align-items:center;justify-content:space-around;gap:42px;min-width:100vw;flex:0 0 auto;padding-inline:21px}.offer-group span{white-space:nowrap}.offer-banner:hover .offer-track,.offer-banner:focus .offer-track{animation-play-state:paused}@keyframes shopOfferScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.offer-track{animation:none;width:100%;justify-content:center}.offer-group{min-width:0;padding:0 10px;flex:0 1 auto}.offer-group span:not(:first-child),.offer-group[aria-hidden=true]{display:none}}
-.offer-pricing{display:grid;gap:3px;min-width:0}.offer-price-meta{display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap}.original-price{text-decoration:line-through;color:#677c96;font-size:13px;white-space:nowrap}.discount-chip{background:#daf5e8;color:#087442;font-size:10px;font-weight:800;padding:3px 6px;border-radius:5px;white-space:nowrap}.offer-pricing .price{color:#102f62;line-height:1.15;overflow-wrap:anywhere}</style></head><body><a class="offer-banner" href="#products" aria-label="Flat 10% off on every product — shop now"><div class="offer-track"><div class="offer-group" aria-hidden="true"><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span></div><div class="offer-group" aria-hidden="true"><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span></div></div></a>
+</style></head><body><a class="offer-banner" href="#products" aria-label="Flat 10% off on every product — shop now"><div class="offer-track"><div class="offer-group" aria-hidden="true"><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span></div><div class="offer-group" aria-hidden="true"><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span><span>🔥 FLAT 10% OFF ON EVERY PRODUCT</span></div></div></a>
 <header class="header"><div class="wrap nav"><a class="brand" href="./store.html"><span class="mark">SP</span><span>Sri Parameswara Cell Point<small>Rajanna Sircilla</small></span></a><a href="./">Personal website ↗</a></div></header>
 <main class="wrap"><section class="hero"><div class="eyebrow">Mobile accessories store</div><h1>Find the right accessories for your mobile.</h1><p>Browse products and order directly on WhatsApp.</p><a class="btn whatsapp" href="https://wa.me/919705508587">Chat with us</a></section>
 <h2>Products</h2><div class="tools"><input id="search" type="search" placeholder="Search products…" aria-label="Search products"></div><div class="category-controls"><button class="category-arrow" id="catPrev" type="button" aria-label="Scroll categories left" hidden>‹</button><div id="category" class="category-strip" role="group" aria-label="Product categories"></div><button class="category-arrow" id="catNext" type="button" aria-label="Scroll categories right" hidden>›</button></div><div id="status" class="status" role="status">Loading products…</div><div id="products" class="grid"></div></main>
@@ -13,7 +13,6 @@
 let items=[], selectedCategory="", catalogReady=false;
 const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x};
 const price=p=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(p);
-const offerPrice=p=>Math.round(Number(p)*90)/100;
 function render(){
  if(!catalogReady)return;
  grid.replaceChildren();
@@ -22,13 +21,10 @@ function render(){
  rows.forEach(p=>{
   const card=el('article','card'), info=el('div','info');
   if(p.photo_path){const frame=el('a','photo-frame');const image=el('img');image.src=db.storage.from('product-photos').getPublicUrl(p.photo_path).data.publicUrl;image.alt=p.name;image.loading='eager';frame.href=image.src;frame.target='_blank';frame.rel='noopener noreferrer';frame.setAttribute('aria-label','View full photo of '+p.name);image.onerror=()=>{frame.replaceWith(el('div','photo','Photo unavailable'))};frame.append(image);card.append(frame)}else card.append(el('div','photo','Photo coming soon'));
-  const pricing=el('div','offer-pricing'), meta=el('div','offer-price-meta'), original=el('del','original-price',price(p.price));
-  original.setAttribute('aria-label','Original price '+price(p.price));meta.append(original,el('span','discount-chip','10% OFF'));
-  const current=el('div','price',price(offerPrice(p.price)));current.setAttribute('aria-label','Offer price '+price(offerPrice(p.price)));pricing.append(meta,current);
-  info.append(el('div','category',p.category),el('h3','',p.name),pricing,el('div',p.in_stock?'stock':'stock out',p.in_stock?'In stock':'Out of stock'));
+  info.append(el('div','category',p.category),el('h3','',p.name),el('div','price',price(p.price)),el('div',p.in_stock?'stock':'stock out',p.in_stock?'In stock':'Out of stock'));
   if(p.description)info.append(el('p','desc',p.description));
   const order=el('a','btn whatsapp',p.in_stock?'WhatsApp order':'Ask availability');
-  order.href='https://wa.me/'+cfg.whatsapp+'?text='+encodeURIComponent('Hello Sri Parameswara Cell Point! I am interested in '+p.name+' (10% offer price: '+price(offerPrice(p.price))+'; original price: '+price(p.price)+'). Please confirm availability.');order.target='_blank';order.rel='noopener noreferrer';info.append(order);card.append(info);grid.append(card);
+  order.href='https://wa.me/'+cfg.whatsapp+'?text='+encodeURIComponent('Hello Sri Parameswara Cell Point! I am interested in '+p.name+' ('+price(p.price)+'). Please confirm availability.');order.target='_blank';order.rel='noopener noreferrer';info.append(order);card.append(info);grid.append(card);
  });
 }
 let db;
