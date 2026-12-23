@@ -16,7 +16,7 @@ const price=p=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',ma
 function render(){
  if(!catalogReady)return;
  grid.replaceChildren();
- const rows=items.filter(p=>(!selectedCategory||p.category===selectedCategory)&&[p.name,p.category,p.description].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()));
+ const rows=items.filter(p=>(!selectedCategory||p.category===selectedCategory)&&[p.name,p.category,p.description].join(' ').toLowerCase().includes(search.value.trim().toLowerCase())).sort((a,b)=>Number(a.price)-Number(b.price));
  status.hidden=rows.length>0; status.textContent=items.length?'No matching products.':'Products will be added soon.';
  rows.forEach(p=>{
   const card=el('article','card'), info=el('div','info');
