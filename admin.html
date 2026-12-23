@@ -2,7 +2,13 @@
 <header class="header"><div class="wrap nav"><div class="brand"><span class="mark">SP</span><span>Store Admin<small>Sri Parameswara Cell Point</small></span></div><a href="./store.html">View store ↗</a></div></header>
 <main class="wrap"><div class="status" id="notice" role="status">Checking configuration…</div><section id="login" class="panel" hidden><h1>Owner sign in</h1><form id="loginForm" class="form"><label class="full">Email<input id="email" type="email" autocomplete="username" required></label><label class="full">Password<input id="password" type="password" autocomplete="current-password" required></label><div><button>Sign in</button></div></form></section>
 <section id="dashboard" hidden><div class="actions"><h1 class="grow">Manage products</h1><button class="secondary" id="logout">Sign out</button></div>
-<section class="panel" id="flashAdmin"><h2>⚡ Flash Sale</h2><p class="muted">Offer on one product only. The original product price will stay unchanged.</p><div class="status" id="flashNotice" role="status">Loading flash sale settings…</div><form id="flashForm" class="form"><label class="full">Select one product<select id="flashProduct" required disabled><option value="">Choose product</option></select></label><label>Discount (%)<input id="flashDiscount" type="number" min="1" max="99" step="1" value="10" required></label><label>Start time (IST)<input id="flashStart" type="datetime-local" required></label><label>End time (IST)<input id="flashEnd" type="datetime-local" required></label><div class="full status" id="flashPreview">Choose a product to preview the price.</div><div class="full actions"><button id="flashSave" disabled>Activate / Save Sale</button><button type="button" class="danger" id="flashStop" disabled>Stop Sale</button></div></form></section>
+<section class="panel" id="flashAdmin"><h2>⚡ Flash Sale</h2><p class="muted">Offer on one product only. The original product price will stay unchanged.</p><div class="status" id="flashNotice" role="status">Loading flash sale settings…</div><form id="flashForm" class="form"><label class="full">Select one product<select id="flashProduct" required disabled><option value="">Choose product</option></select></label><label>Offer type<select id="flashMode"><option value="percent">Percentage</option><option value="fixed">Fixed offer price (₹)</option></select></label><label id="fixedField" hidden>Fixed offer price (₹)<input id="flashFixed" type="number" min=".01" step=".01"></label><label id="percentField">Discount (%)<input id="flashDiscount" type="number" min="1" max="99" step="1" value="10" required></label><label>Start time (IST)<input id="flashStart" type="datetime-local" required></label><label>End time (IST)<input id="flashEnd" type="datetime-local" required></label><div class="full status" id="flashPreview">Choose a product to preview the price.</div><div class="full actions"><button id="flashSave" disabled>Activate / Save Sale</button><button type="button" class="danger" id="flashStop" disabled>Stop Sale</button></div></form></section>
+<section class="panel"><h2>Coupons &amp; Combo Offers</h2><div class="status" id="promoNotice" role="status">Loading promotions…</div>
+<form class="form" id="couponForm"><label class="full" style="display:flex;align-items:center;gap:8px"><input style="width:auto" type="checkbox" id="couponEnabled"> Enable coupon</label><label>Coupon code<input id="couponCode" maxlength="24" placeholder="SP10"></label><label>Discount (%)<input id="couponPercent" type="number" min="1" max="99" step="1" value="5"></label><label>Minimum original-price cart subtotal (₹)<input id="couponMin" type="number" min="0" step=".01" value="0"></label><div class="full"><button data-promo-save disabled>Save coupon</button></div></form>
+<hr style="margin:24px 0;border:0;border-top:1px solid #dfe7f1">
+<form class="form" id="comboForm"><label class="full" style="display:flex;align-items:center;gap:8px"><input style="width:auto" type="checkbox" id="comboEnabled"> Enable combo</label><label>First product<select id="comboFirst"></select></label><label>Second product<select id="comboSecond"></select></label><label>Combo total price (₹)<input id="comboPrice" type="number" min=".01" step=".01"></label><div class="full"><button data-promo-save disabled>Save combo</button></div></form><p class="muted">Flash-sale products do not get an extra coupon or combo discount. Customers receive the better of coupon or combo savings, not both.</p></section>
+<section class="panel"><div class="actions"><h2>Store Analytics · Last 30 days</h2><button id="refreshInsights" class="secondary">Refresh</button></div><p class="muted">Approximate sessions and clicks, not confirmed orders or unique people.</p><div id="insights"></div></section>
+<section class="panel"><div class="actions"><h2>Customer Reviews</h2><button id="refreshReviews" class="secondary">Refresh</button></div><p class="muted">Approve genuine customer reviews to publish them. Hide reviews if needed.</p><div id="reviewAdminList" class="list"></div></section>
 <section class="panel"><h2 id="formTitle">Add product</h2><form id="productForm" class="form"><label>Product name<input id="name" required maxlength="120"></label><label>Price (₹)<input id="price" type="number" min="0" max="9999999" step=".01" required></label><label>Category<input id="category" list="categories" required maxlength="60"><datalist id="categories"><option>Mobile Phones</option><option>Tempered Glass</option><option>Back Covers</option><option>Chargers &amp; Cables</option><option>Earbuds &amp; Neckbands</option><option>Power Banks</option><option>Batteries</option><option>Other Accessories</option></datalist></label><label>Stock<select id="stock"><option value="true">In stock</option><option value="false">Out of stock</option></select></label><label class="full">Description<textarea id="description" maxlength="500" rows="3"></textarea></label><label class="full">Product photo (JPG, PNG or WebP, max 5 MB)<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="full actions"><button id="save">Save product</button><button type="button" class="secondary" id="cancel">Clear form</button></div></form></section><section class="panel"><h2>All products</h2><div id="list" class="list"></div></section></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>window.STORE_CONFIG = {url: "https://ebjdingkpboaeketmcxo.supabase.co", key: "sb_publishable_O66cT9URMI3BHmLgNaEh7Q_dSYzYqUF", whatsapp:"919705508587"};</script><script>const $=id=>document.getElementById(id), cfg=window.STORE_CONFIG;
 let db, rows=[], editing=null, owner=false;
@@ -22,7 +28,7 @@ async function load(){
  if(error){say(error.message);return}rows=data;$('list').replaceChildren();
  if(!rows.length)$('list').append(node('p','No products yet. Add your first product above.','muted'));
  for(const p of rows){const line=node('div','','line'), photo=node('img','');if(p.photo_path)photo.src=db.storage.from('product-photos').getPublicUrl(p.photo_path).data.publicUrl;photo.alt='';if(p.photo_path)line.append(photo);const details=node('div','','grow');details.append(node('strong',p.name),node('div','₹'+p.price+' · '+p.category+(p.in_stock?' · In stock':' · Out of stock'),'muted'));const edit=node('button','Edit','secondary'),del=node('button','Delete','danger');edit.onclick=()=>{editing=p;$('formTitle').textContent='Edit product';$('name').value=p.name;$('price').value=p.price;$('category').value=p.category;$('stock').value=String(p.in_stock);$('description').value=p.description||'';$('photo').value='';$('productForm').scrollIntoView({behavior:'smooth'})};del.onclick=async()=>{if(!owner||!confirm('Delete '+p.name+' from the store?'))return;const {error}=await db.from('products').delete().eq('id',p.id);if(error){say(error.message);return}if(p.photo_path)await db.storage.from('product-photos').remove([p.photo_path]);if(editing?.id===p.id)clear();say('Product deleted.');await load()};line.append(details,edit,del);$('list').append(line)}
- await loadFlash();
+ await loadFlash();await loadPromos();await Promise.all([loadInsights(),loadReviewsAdmin()]);
 }
 $('loginForm').onsubmit=async e=>{e.preventDefault();if(!db)return;try{const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('password').value='';if(error)throw error;await gate()}catch(err){say(err.message)}};
 $('logout').onclick=async()=>{await db.auth.signOut();clear();await gate()};$('cancel').onclick=clear;
@@ -43,35 +49,73 @@ const fromIST=t=>new Date(t+':00+05:30');
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(n);
 let flashReady=false;
 function flashPreview(){
- const p=rows.find(p=>String(p.id)===$('flashProduct').value),d=Number($('flashDiscount').value);
- $('flashPreview').textContent=p&&d>=1&&d<=99?money(p.price)+' → '+money(Math.round(Number(p.price)*(100-d))/100)+' ('+d+'% off)':'Choose an in-stock product and enter a discount.';
+ const p=rows.find(p=>String(p.id)===$('flashProduct').value),d=Number($('flashDiscount').value),fixed=$('flashMode').value==='fixed',f=Number($('flashFixed').value);$('fixedField').hidden=!fixed;$('percentField').hidden=fixed;$('flashFixed').disabled=!fixed;$('flashDiscount').disabled=fixed;
+ $('flashPreview').textContent=p&&(fixed?f>0&&f<Number(p.price):d>=1&&d<=99)?money(p.price)+' → '+money(fixed?f:Math.round(Number(p.price)*(100-d))/100):'Choose an in-stock product and enter a valid lower price.';
 }
-for(const id of ['flashProduct','flashDiscount'])$(id).addEventListener('input',flashPreview);
+for(const id of ['flashProduct','flashDiscount','flashFixed','flashMode'])$(id).addEventListener('input',flashPreview);
 async function loadFlash(){
  flashReady=false;$('flashProduct').disabled=$('flashSave').disabled=$('flashStop').disabled=true;
  const select=$('flashProduct');select.replaceChildren(new Option('Choose product',''));
  for(const p of rows.filter(p=>p.in_stock&&Number(p.price)>0).sort((a,b)=>a.name.localeCompare(b.name)))select.append(new Option(p.name+' — '+money(p.price),String(p.id)));
  try{
  const {data,error}=await db.from('store_flash_sale').select('*').eq('id',1).maybeSingle();if(error)throw error;
- select.value=data?.product_id||'';$('flashDiscount').value=data?.percent_off||10;
+ select.value=data?.product_id||'';$('flashDiscount').value=data?.percent_off||10;$('flashMode').value=data?.fixed_price!=null?'fixed':'percent';$('flashFixed').value=data?.fixed_price??'';
  $('flashStart').value=data?.starts_at?toIST(data.starts_at):toIST(Date.now());
  $('flashEnd').value=data?.ends_at?toIST(data.ends_at):toIST(Date.now()+86400000);
  flashReady=true;select.disabled=$('flashSave').disabled=false;$('flashStop').disabled=!data?.enabled;
  const name=rows.find(p=>String(p.id)===data?.product_id)?.name||'Unavailable product';
- const now=Date.now();flashSay(data?.enabled?(Date.parse(data.ends_at)<=now?'Expired: ':Date.parse(data.starts_at)>now?'Scheduled: ':'Active: ')+name+' · '+data.percent_off+'% OFF':'No active flash sale.');
+ const now=Date.now();flashSay(data?.enabled?(Date.parse(data.ends_at)<=now?'Expired: ':Date.parse(data.starts_at)>now?'Scheduled: ':'Active: ')+name+' · '+(data.fixed_price!=null?money(data.fixed_price):data.percent_off+'% OFF'):'No active flash sale.');
  flashPreview();
  }catch(e){flashSay('Flash Sale database setup is required or unavailable: '+e.message)}
 }
 $('flashForm').onsubmit=async e=>{
  e.preventDefault();if(!owner||!flashReady)return;
- const p=rows.find(p=>String(p.id)===$('flashProduct').value),discount=Number($('flashDiscount').value),start=fromIST($('flashStart').value),end=fromIST($('flashEnd').value);
- if(!p||!p.in_stock||Number(p.price)<=0||!Number.isInteger(discount)||discount<1||discount>99||!Number.isFinite(+start)||!Number.isFinite(+end)||end<=start||end<=Date.now()){flashSay('Choose a valid in-stock product, discount (1–99%) and future end time after the start.');return}
+ const p=rows.find(p=>String(p.id)===$('flashProduct').value),fixed=$('flashMode').value==='fixed'?Number($('flashFixed').value):null,discount=fixed===null?Number($('flashDiscount').value):Math.max(1,Math.min(99,Math.round((1-fixed/Number(p?.price))*100))),start=fromIST($('flashStart').value),end=fromIST($('flashEnd').value);
+ if(!p||!p.in_stock||Number(p.price)<=0||(fixed!==null&&(!Number.isFinite(fixed)||fixed<=0||fixed>=Number(p.price)))||!Number.isInteger(discount)||discount<1||discount>99||!Number.isFinite(+start)||!Number.isFinite(+end)||end<=start||end<=Date.now()){flashSay('Choose a valid in-stock product, discount (1–99%) and future end time after the start.');return}
  $('flashSave').disabled=$('flashStop').disabled=true;
- try{const {error}=await db.from('store_flash_sale').upsert({id:1,enabled:true,product_id:String(p.id),percent_off:discount,starts_at:start.toISOString(),ends_at:end.toISOString()},{onConflict:'id'});if(error)throw error;await loadFlash();flashSay('Saved: '+p.name+' · '+discount+'% off. Customers will see the update shortly.')}catch(err){flashSay('Could not save: '+err.message);$('flashSave').disabled=$('flashStop').disabled=false}
+ try{const {error}=await db.from('store_flash_sale').upsert({id:1,enabled:true,product_id:String(p.id),percent_off:discount,fixed_price:fixed,starts_at:start.toISOString(),ends_at:end.toISOString()},{onConflict:'id'});if(error)throw error;await loadFlash();flashSay('Saved: '+p.name+' · '+(fixed!==null?money(fixed):discount+'% off')+'. Customers will see the update shortly.')}catch(err){flashSay('Could not save: '+err.message);$('flashSave').disabled=$('flashStop').disabled=false}
 };
 $('flashStop').onclick=async()=>{
  if(!owner||!flashReady)return;$('flashSave').disabled=$('flashStop').disabled=true;
  try{const {error}=await db.from('store_flash_sale').update({enabled:false}).eq('id',1);if(error)throw error;await loadFlash();flashSay('Flash sale stopped. Original prices restored.')}catch(err){flashSay('Could not stop: '+err.message);$('flashSave').disabled=$('flashStop').disabled=false}
 };
+let promoReady=false;
+const promoMsg=t=>$('promoNotice').textContent=t;
+function fillComboSelect(id,value){const s=$(id);s.replaceChildren(new Option('Choose product',''));for(const p of rows.filter(p=>p.in_stock&&Number(p.price)>0))s.append(new Option(p.name+' — '+money(p.price),String(p.id)));s.value=value||''}
+async function loadPromos(){
+ promoReady=false;for(const b of document.querySelectorAll('[data-promo-save]'))b.disabled=true;
+ try{
+ const {data,error}=await db.from('store_promotions').select('coupon,combo').eq('id',1).single();if(error)throw error;
+ const c=data.coupon||{},b=data.combo||{};
+ $('couponEnabled').checked=c.enabled===true;$('couponCode').value=c.code||'';$('couponPercent').value=c.percent||5;$('couponMin').value=c.minimum||0;
+ $('comboEnabled').checked=b.enabled===true;fillComboSelect('comboFirst',b.first);fillComboSelect('comboSecond',b.second);$('comboPrice').value=b.price||'';
+ promoReady=true;for(const b of document.querySelectorAll('[data-promo-save]'))b.disabled=false;promoMsg('Manage coupon and combo offers. No changes to normal product prices.');
+ }catch(e){promoMsg('Promotion setup unavailable. Run upgrade_setup.sql first. '+e.message)}
+}
+async function savePromo(field,value){
+ if(!owner||!promoReady)return;
+ const buttons=[...document.querySelectorAll('[data-promo-save]')];buttons.forEach(b=>b.disabled=true);
+ try{const {error}=await db.from('store_promotions').update({[field]:value}).eq('id',1).select('id').single();if(error)throw error;promoMsg('Saved! Customers will see the update shortly.')}catch(e){promoMsg('Could not save: '+e.message)}finally{buttons.forEach(b=>b.disabled=false)}
+}
+$('couponForm').onsubmit=e=>{e.preventDefault();const enabled=$('couponEnabled').checked,code=$('couponCode').value.trim().toUpperCase(),percent=Number($('couponPercent').value),minimum=Number($('couponMin').value);if(enabled&&(!/^[A-Z0-9_-]{2,24}$/.test(code)||!Number.isInteger(percent)||percent<1||percent>99||!Number.isFinite(minimum)||minimum<0)){promoMsg('Enter a valid coupon code, percentage (1–99) and minimum amount.');return}savePromo('coupon',{enabled,code,percent,minimum})};
+$('comboForm').onsubmit=e=>{e.preventDefault();const enabled=$('comboEnabled').checked,first=$('comboFirst').value,second=$('comboSecond').value,amount=Number($('comboPrice').value),p=rows.find(p=>String(p.id)===first),q=rows.find(p=>String(p.id)===second);if(enabled&&(!p||!q||first===second||!p.in_stock||!q.in_stock||!Number.isFinite(amount)||amount<=0||amount>=Number(p.price)+Number(q.price))){promoMsg('Choose two different in-stock products and a price below their combined original prices.');return}savePromo('combo',{enabled,first,second,price:amount})};
+
+async function loadInsights(){
+ const out=$('insights');out.replaceChildren(node('p','Loading stats…','muted'));
+ try{const {data,error}=await db.rpc('store_event_summary');if(error)throw error;out.replaceChildren();
+ for(const [event,label] of [['visit','Store sessions'],['product_view','Product details viewed'],['whatsapp_click','WhatsApp clicks']]){
+ const total=data.filter(x=>x.event_type===event).reduce((n,x)=>n+Number(x.event_count),0);out.append(node('div',label+': '+total,'status'))}
+ const top=data.filter(x=>x.event_type==='product_view'&&x.product_id).sort((a,b)=>Number(b.event_count)-Number(a.event_count)).slice(0,5);
+ if(top.length){out.append(node('strong','Most viewed products'));for(const x of top)out.append(node('div',(rows.find(p=>String(p.id)===x.product_id)?.name||'Removed product')+' — '+x.event_count,'muted'))}
+ }catch(e){out.replaceChildren(node('p','Analytics unavailable until database setup is complete.','muted'))}
+}
+async function loadReviewsAdmin(){
+ const list=$('reviewAdminList');list.replaceChildren(node('p','Loading reviews…','muted'));
+ try{const {data,error}=await db.from('store_reviews').select('*').order('created_at',{ascending:false}).limit(100);if(error)throw error;list.replaceChildren();if(!data.length)list.append(node('p','No customer reviews yet.','muted'));
+ for(const r of data){const row=node('div','','line'),info=node('div','','grow');info.append(node('strong',(rows.find(p=>String(p.id)===r.product_id)?.name||'Removed product')),node('div',r.display_name+' · '+r.rating+' / 5 · '+(r.approved?'Published':'Pending'),'muted'),node('p',r.body));const b=node('button',r.approved?'Hide':'Approve','secondary');b.onclick=async()=>{if(!owner)return;b.disabled=true;const {error}=await db.from('store_reviews').update({approved:!r.approved}).eq('id',r.id);if(error){say(error.message);b.disabled=false}else await loadReviewsAdmin()};row.append(info,b);list.append(row)}
+ }catch(e){list.replaceChildren(node('p','Reviews unavailable until database setup is complete.','muted'))}
+}
+$('refreshInsights').onclick=loadInsights;$('refreshReviews').onclick=loadReviewsAdmin;
+
 if(!window.supabase||cfg.url.includes('YOUR-PROJECT')||cfg.key.includes('YOUR-'))say('Database not connected yet. Follow the setup guide.');else{db=window.supabase.createClient(cfg.url,cfg.key);gate().catch(e=>say(e.message))}
 </script></body></html>

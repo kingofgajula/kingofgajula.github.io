@@ -1,0 +1,21 @@
+SP CELL POINT — ALL FEATURES UPGRADE
+1. Open your existing Sri Parameswara Cell Point Supabase project. Open SQL Editor > New query.
+   Copy all of upgrade_setup.sql, paste and Run once. Do NOT remove old tables or products.
+2. Upload ONLY these six files to the root of your GitHub repository, replacing old HTML:
+   admin.html, store.html, manifest.webmanifest, sw.js, sp-app-192.png, sp-app-512.png
+   Do not upload setup SQL or this instruction file to GitHub.
+3. After GitHub Pages deploys, open store.html and admin.html with a fresh browser refresh.
+   Existing owner login and products are unchanged.
+4. Admin: Flash Sale supports exact fixed price or percentage. Coupons and combo offers default OFF
+   until enabled. Combo is two different products at one price. The better regular-price coupon
+   or combo discount applies; no extra discount on flash-sale items. Confirm transactions on WhatsApp.
+5. Repair booking generates a WhatsApp request, not a confirmed appointment.
+6. Reviews require owner approval. Do not enter private contact information in reviews.
+7. Dashboard shows estimated sessions, product detail views and WhatsApp clicks in last 30 days;
+   not purchases, unique individuals, or verified traffic. Anonymous events may be affected by bots.
+8. Install App works on compatible browsers after deployment via HTTPS.
+9. Restock alerts are stored on the customer's device and checked when the page is open or revisited;
+   no background push/SMS/email notification has been configured.
+10. Language toggle translates main browsing labels; admin, database product names/descriptions,
+    some dialogs and WhatsApp messages remain as entered/in English.
+11. Shop location opens a map search using your existing published shop name/address.
