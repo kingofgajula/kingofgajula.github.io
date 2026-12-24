@@ -363,7 +363,18 @@ $('#flashPrev').onclick=()=>$('#flashTrack').scrollBy({left:-$('#flashTrack').cl
 $('#flashNext').onclick=()=>$('#flashTrack').scrollBy({left:$('#flashTrack').clientWidth*.85,behavior:'smooth'});
 async function refreshSale(){
  if(!db||flashLoading)return;flashLoading=true;
- try{const {data,error}=await db.from('sp_flash_sales').select('product_id,enabled,percent_off,fixed_price,starts_at,ends_at').eq('enabled',true);if(error)throw error;flashSales=Array.isArray(data)?data:[];}catch{flashSales=[];}finally{flashLoading=false;tick();}
+ try{
+  const fields='product_id,enabled,percent_off,fixed_price,starts_at,ends_at';
+  let {data,error}=await db.from('sp_flash_sales').select(fields).eq('enabled',true);
+  // Temporary compatibility: display the old offer only while the new table is absent.
+  // Never restore old offers when the new table exists but has no active rows.
+  if(error&&['PGRST205','42P01'].includes(error.code)){
+   ({data,error}=await db.from('store_flash_sale').select(fields).eq('id',1).eq('enabled',true));
+  }
+  if(error)throw error;
+  flashSales=Array.isArray(data)?data:[];
+ }catch(error){console.warn('Flash Sales unavailable:',error?.message||error);flashSales=[];}
+ finally{flashLoading=false;tick();}
 }
 setInterval(tick,1000);
 setInterval(refreshSale,15000);

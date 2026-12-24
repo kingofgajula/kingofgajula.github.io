@@ -85,7 +85,7 @@ function renderFlashList(){
 async function loadFlash(){
  if(!owner||flashBusy)return;flashReady=false;$('flashProduct').disabled=$('flashSave').disabled=true;
  try{const {data,error}=await db.from('sp_flash_sales').select('*').order('ends_at');if(error)throw error;flashRows=data||[];flashReady=true;clearFlash();flashSay(flashRows.length+' saved flash sales.');}
- catch(e){flashRows=[];flashSay('Run multiple_flash_sales.sql in Supabase first, or check connection: '+e.message);}
+ catch(e){flashRows=[];flashSay(['PGRST205','42P01'].includes(e.code)?'Flash Sale setup required: run multiple_flash_sales.sql in Supabase SQL Editor, then click Refresh. Your old sale will be copied automatically.':'Could not load Flash Sales: '+e.message+' — check the connection and click Refresh.');}
  $('flashSave').disabled=!flashReady;renderFlashList();
 }
 async function mutateFlash(action,success){
