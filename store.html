@@ -106,7 +106,7 @@
 #spDiscountTicker .ticker-group span::after{background:#ffe098}
 #spDiscountTicker .ticker-toggle{background:#82141a;color:white}
 @media(max-width:680px){#spDiscountTicker .ticker-group{font-size:13px}}
-</style><style id="sp-growth-style">
+.daily-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.daily-nav{display:flex;gap:5px}.daily-nav button{padding:4px 13px;font-size:22px}.daily-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.daily-track .growth-deal{flex:0 0 min(340px,88%);scroll-snap-align:start;align-items:start;box-sizing:border-box;min-width:0}.daily-track .growth-deal h3{line-height:1.3}.daily-track .growth-deal .no-photo{width:100%;height:88px;background:#ffffff20;border-radius:10px;display:grid;place-items:center;font-size:12px}.daily-track .growth-deal button{width:100%}.daily-track .growth-deal .growth-price{font-size:20px}@media(max-width:600px){.daily-track .growth-deal{flex-basis:92%}}</style><style id="sp-growth-style">
 .growth{margin:16px 0}.growth h2{font-size:20px;margin:0}.growth p{margin:5px 0;font-size:13px}.growth [hidden]{display:none!important}.growth-deal{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;background:#113c86;color:#fff;padding:16px;border-radius:18px;box-shadow:0 8px 20px #113c8620}.growth-deal img{width:110px;height:110px;object-fit:contain;background:#fff;border-radius:12px}.growth-deal h3{font-size:17px;margin:4px 0;overflow-wrap:anywhere}.growth-deal small{color:#d4e6ff}.growth-deal button{background:#fff;color:#113c86;padding:8px 12px;margin-top:8px}.growth-timer{font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.05em;color:#fde68a}.growth-price{font-size:22px;font-weight:800}.growth-price del{font-size:13px;opacity:.8;font-weight:500;margin-left:6px}.growth-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.growth-offers article{border:1px solid #d4e2fa;background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}.growth-offers h3{font-size:16px;margin:0}.growth-offers p{flex:1;color:#526580}.growth-offers button{width:100%;font-size:13px;padding:10px 6px}.growth-welcome{background:#eaf3ff!important}.growth-offers .reward{font-size:21px;font-weight:800;color:#145ac4;line-height:1.2}.growth-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 0 10px}.growth-product{flex:0 0 152px;scroll-snap-align:start;background:#fff;border:1px solid #d8e2f1;border-radius:13px;padding:9px;min-width:0}.growth-product img{width:100%;height:98px;object-fit:contain;background:#fff;border-radius:8px}.growth-product h3{font-size:13px;line-height:1.3;margin:6px 0;overflow-wrap:anywhere}.growth-product p{font-weight:800;color:#165dd8}.growth-product button{width:100%;padding:7px;font-size:12px}.growth-code{display:block;overflow-wrap:anywhere;font-size:17px;font-weight:800;letter-spacing:.04em;background:#eaf3ff;padding:10px;border-radius:10px;color:#123c84}.growth-dialog .btn,.growth-dialog button:not(.secondary){text-align:center;width:100%;margin-top:7px}.growth-note{padding:9px 10px;border:1px solid #d6e4f8;background:#f5f8ff;border-radius:10px;font-size:13px}.dark .growth-offers article,.dark .growth-product,.dark .growth-note{background:#19263c!important;color:#ecf2ff;border-color:#31415a}.dark .growth-offers p{color:#bfd2ec}.dark .growth-offers .reward,.dark .growth-product p{color:#9bc2ff}@media(max-width:600px){.growth-offers{grid-template-columns:1fr 1fr}.growth-offers article:first-child{grid-column:1/-1}.growth-deal{grid-template-columns:88px minmax(0,1fr);padding:12px}.growth-deal img{width:88px;height:88px}.growth-deal h3{font-size:15px}.growth-product{flex-basis:142px}}
 </style></head><body><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
 <header class="header"><div class="wrap nav"><a class="brand" href="./store.html"><span class="mark">SP</span><span>Sri Parameswara Cell Point<small>Mobile accessories &amp; service</small></span></a><a class="personal" href="./">Personal site ↗</a><button class="head-cart" type="button" data-action="cart" aria-label="Open cart">Cart <span class="cart-count">0</span></button></div></header>
@@ -126,7 +126,7 @@
 <section id="couponBanner" class="promo-card" hidden><div><strong>Coupon offer</strong><p id="couponBannerText"></p></div><button type="button" data-action="cart">Use in cart</button></section>
 <section id="comboBanner" class="combo-section" hidden><div class="combo-heading"><h2>Combo offers <span id="comboCount"></span></h2><div class="combo-nav"><button type="button" id="comboPrev" class="secondary" aria-label="Previous combo offer">‹</button><button type="button" id="comboNext" class="secondary" aria-label="Next combo offer">›</button></div></div><div class="combo-track" id="comboTrack" aria-label="Combo offers" tabindex="0"></div></section>
 <div id="restockNotice" class="promo-card" hidden><div><strong>Back in stock!</strong><p id="restockText"></p></div><button id="restockDismiss">Dismiss</button></div>
-<section class="growth growth-deal" id="spDailyDeal" hidden aria-labelledby="spDealTitle"><img id="spDealPhoto" alt="" hidden><div><small id="spDealTitle">Deal of the Day</small><h3 id="spDealName"></h3><div class="growth-price" id="spDealPrice"></div><p id="spDealNote"></p><small id="spDealTimeLabel">Offer ends in</small> <span class="growth-timer" id="spDealTimer"></span><br><button id="spDealView" type="button">View product</button></div></section>
+<section class="growth" id="spDailyDeal" hidden aria-labelledby="spDealTitle"><div class="daily-heading"><h2 id="spDealTitle">Deal of the Day</h2><div class="daily-nav"><button type="button" id="spDealPrev" aria-label="Previous deal">‹</button><button type="button" id="spDealNext" aria-label="Next deal">›</button></div></div><div class="daily-track" id="spDealTrack"></div></section>
 <section class="growth growth-offers" aria-label="Customer benefits">
 <article class="growth-welcome"><h3 id="spWelcomeTitle">First Order Offer</h3><div class="reward" id="spWelcomeAmount">10% OFF + ₹10 cashback</div><p id="spWelcomeText">New customers only. Shop confirms eligibility and cashback after a completed order. Not combined with other discounts.</p><button id="spWelcomeOpen" type="button">Claim first order offer</button></article>
 <article><h3 id="spReferTitle">Refer &amp; Earn</h3><p id="spReferText">Share your personal referral link. Ask the shop about rewards after a friend's first completed order.</p><button id="spReferOpen" type="button">Share referral link</button></article>
@@ -173,7 +173,14 @@ if(!cart||typeof cart!=='object'||Array.isArray(cart))cart={};
 const keyFor=p=>String(p.id??p.photo_path??p.name);
 function activeSale(now=Date.now()){let a=Date.parse(SALE.startsAt),b=Date.parse(SALE.endsAt);return SALE.enabled===true&&Number.isFinite(a)&&Number.isFinite(b)&&a<=now&&now<b&&SALE.percentOff>0&&SALE.percentOff<100}
 const onSale=p=>activeSale()&&p.in_stock&&String(p.id)===SALE.productId&&Number(p.price)>0&&(SALE.fixedPrice===null||(SALE.fixedPrice>0&&SALE.fixedPrice<Number(p.price)));
-const currentPrice=p=>onSale(p)?(SALE.fixedPrice!==null?SALE.fixedPrice:Math.round(Number(p.price)*(1-SALE.percentOff/100)*100)/100):Number(p.price);
+let spDeals=[];
+const flashPrice=p=>onSale(p)?(SALE.fixedPrice!==null?SALE.fixedPrice:Math.round(Number(p.price)*(1-SALE.percentOff/100)*100)/100):Number(p.price);
+function dailyDealFor(p,now=Date.now()){
+ if(!p.in_stock||!(Number(p.price)>0))return null;
+ return spDeals.find(d=>d.enabled===true&&String(d.product_id)===String(p.id)&&Date.parse(d.starts_at)<=now&&now<Date.parse(d.ends_at)&&Number(d.offer_price)>0&&Number(d.offer_price)<Number(p.price))||null;
+}
+const discounted=p=>onSale(p)||!!dailyDealFor(p);
+const currentPrice=p=>Math.min(flashPrice(p),Number(dailyDealFor(p)?.offer_price??p.price));
 const photoUrl=p=>db.storage.from('product-photos').getPublicUrl(p.photo_path).data.publicUrl;
 const contactUrl=msg=>'https://wa.me/'+cfg.whatsapp+'?text='+encodeURIComponent(spGrowthOrderMessage(msg));
 // Phone identification is required only for tempered glass / screen protectors.
@@ -263,7 +270,7 @@ function render(){
  const fav=el('button','favorite',saved.has(id)?'♥':'♡');fav.type='button';fav.setAttribute('aria-label','Save '+p.name);fav.setAttribute('aria-pressed',String(saved.has(id)));fav.onclick=()=>{if(saved.has(id))saved.delete(id);else saved.add(id);saveLocal('sp_saved_v1',[...saved]);if(savedOnly)render();else{fav.textContent=saved.has(id)?'♥':'♡';fav.setAttribute('aria-pressed',String(saved.has(id)))} };
  card.append(fav);
  const quote=el('div','price',price(currentPrice(p)));
- if(onSale(p)){quote.append(el('del','',price(p.price)));card.append(el('span','sale-badge',(SALE.fixedPrice!==null?'FLASH DEAL':SALE.percentOff+'% OFF')))}
+ if(discounted(p)){quote.append(el('del','',price(p.price)));card.append(el('span','sale-badge',dailyDealFor(p)&&Number(dailyDealFor(p).offer_price)<=flashPrice(p)?'DAILY DEAL':(SALE.fixedPrice!==null?'FLASH DEAL':SALE.percentOff+'% OFF')))}
  info.append(el('div','category',p.category),el('h3','',p.name),quote,el('div',p.in_stock?'stock':'stock out',p.in_stock?tr('stock'):tr('out')));
  if(p.description)info.append(el('p','desc',p.description));
  const buttons=el('div','card-buttons'),add=el('button','secondary',tr('add'));add.disabled=!p.in_stock;add.onclick=()=>{cart[id]=Math.min(99,(Number(cart[id])||0)+1);saveLocal('sp_cart_v1',cart);updateCart();toast('Added to your cart')};
@@ -323,7 +330,7 @@ function restartSlides(){clearInterval(slideTimer);if(!paused)slideTimer=setInte
 $('#slidePrev').onclick=()=>{showSlide(slideIndex-1);restartSlides()};$('#slideNext').onclick=()=>{showSlide(slideIndex+1);restartSlides()};dots.forEach(d=>d.onclick=()=>{showSlide(Number(d.dataset.slide));restartSlides()});$('#slidePause').onclick=()=>{paused=!paused;restartSlides()};showSlide(0);restartSlides();
 function updateBannerPhotos(){slides.forEach(s=>{const wanted=s.dataset.banner;const img=s.querySelector('img');if(img.dataset.loaded)return;const choices=items.filter(p=>p.photo_path&&p.in_stock&&(wanted==='all'||p.category===wanted));const p=choices[0];if(!p)return;img.dataset.loaded='yes';img.onload=()=>{img.hidden=false;s.querySelector('.banner-fallback').hidden=true};img.src=photoUrl(p);img.alt=p.name})}
 let previousSale=activeSale();
-function tick(){const active=activeSale();$('#flash').hidden=!active||!catalogReady||!items.some(onSale);if(active){$('#saleTitle').textContent=SALE.title;$('#saleDetail').textContent=(SALE.fixedPrice!==null?'Special price':SALE.percentOff+'% OFF')+' · '+(items.find(onSale)?.name||'selected product')+(items.find(onSale)?' · '+price(currentPrice(items.find(onSale))):'');const seconds=Math.max(0,Math.ceil((Date.parse(SALE.endsAt)-Date.now())/1000));const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;$('#countdown').textContent=[h,m,s].map(n=>String(n).padStart(2,'0')).join(':')}if(active!==previousSale){previousSale=active;render()}}
+function tick(){const active=activeSale();$('#flash').hidden=!active||!catalogReady||!items.some(onSale);if(active){$('#saleTitle').textContent=SALE.title;$('#saleDetail').textContent=(SALE.fixedPrice!==null?'Special price':SALE.percentOff+'% OFF')+' · '+(items.find(onSale)?.name||'selected product')+(items.find(onSale)?' · '+price(flashPrice(items.find(onSale))):'');const seconds=Math.max(0,Math.ceil((Date.parse(SALE.endsAt)-Date.now())/1000));const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;$('#countdown').textContent=[h,m,s].map(n=>String(n).padStart(2,'0')).join(':')}if(active!==previousSale){previousSale=active;render()}}
 $('#viewFlash').onclick=()=>{
  const p=items.find(onSale);if(!p)return;
  selectedCategory='';savedOnly=false;savedFilter.setAttribute('aria-pressed','false');search.value='';buildCategories();render();
@@ -406,12 +413,12 @@ const roundMoney=n=>Math.round((n+Number.EPSILON)*100)/100;
 function comboProducts(promo){
  if(!promo||promo.enabled!==true||String(promo.first)===String(promo.second))return null;
  const a=items.find(p=>String(p.id)===String(promo.first)),b=items.find(p=>String(p.id)===String(promo.second)),amount=Number(promo.price);
- if(!a||!b||!a.in_stock||!b.in_stock||onSale(a)||onSale(b)||!Number.isFinite(amount)||amount<=0||amount>=Number(a.price)+Number(b.price))return null;
+ if(!a||!b||!a.in_stock||!b.in_stock||discounted(a)||discounted(b)||!Number.isFinite(amount)||amount<=0||amount>=Number(a.price)+Number(b.price))return null;
  return {id:promo.id,a,b,amount,saving:roundMoney(Number(a.price)+Number(b.price)-amount)};
 }
 function activeCombos(){return normalizeCombos(promotions.combo).map(comboProducts).filter(Boolean)}
 function promoSavings(entries,total,code=appliedCode){
- const regular=entries.filter(e=>!onSale(e.p)),subtotal=roundMoney(regular.reduce((n,e)=>n+Number(e.p.price)*e.q,0)),c=promotions.coupon||{},pct=Number(c.percent),minimum=Number(c.minimum),couponValid=c.enabled===true&&typeof c.code==='string'&&c.code===code&&Number.isFinite(pct)&&pct>=1&&pct<=99&&Number.isFinite(minimum)&&minimum>=0&&subtotal>=minimum&&subtotal>0;
+ const regular=entries.filter(e=>!discounted(e.p)),subtotal=roundMoney(regular.reduce((n,e)=>n+Number(e.p.price)*e.q,0)),c=promotions.coupon||{},pct=Number(c.percent),minimum=Number(c.minimum),couponValid=c.enabled===true&&typeof c.code==='string'&&c.code===code&&Number.isFinite(pct)&&pct>=1&&pct<=99&&Number.isFinite(minimum)&&minimum>=0&&subtotal>=minimum&&subtotal>0;
  const couponSaving=couponValid?roundMoney(subtotal*pct/100):0;
  const remaining=new Map(regular.map(e=>[String(e.p.id),e.q]));
  let pairs=0,comboSaving=0;
@@ -706,7 +713,7 @@ function spGrowthOrderMessage(msg){
 const spB=(en,te)=>language==='te'?te:en;
 function spGrowthLanguage(){
  const strings={
- spDealTitle:['Deal of the Day','ఈ రోజు ఆఫర్'],spDealView:['View product','ప్రొడక్ట్ చూడండి'],
+ spDealTitle:['Deal of the Day','ఈ రోజు ఆఫర్లు'],
  spWelcomeTitle:['First Order Offer','మొదటి ఆర్డర్ ఆఫర్'],spWelcomeAmount:['10% OFF + ₹10 cashback','10% డిస్కౌంట్ + ₹10 క్యాష్‌బ్యాక్'],
  spWelcomeText:['New customers only. Shop confirms eligibility and cashback after a completed order. Not combined with other discounts.','కొత్త కస్టమర్లకు మాత్రమే. ఆర్డర్ పూర్తయ్యాక షాప్ అర్హత, క్యాష్‌బ్యాక్ నిర్ధారిస్తుంది. ఇతర ఆఫర్లు కలపబడవు.'],
  spWelcomeOpen:['Claim first order offer','మొదటి ఆర్డర్ ఆఫర్ పొందండి'],spWelcomeHeading:['First Order Offer','మొదటి ఆర్డర్ ఆఫర్'],spWelcomeDialogAmount:['10% OFF + ₹10 cashback','10% డిస్కౌంట్ + ₹10 క్యాష్‌బ్యాక్'],
@@ -736,26 +743,35 @@ $('#spReferOpen').onclick=()=>{
 $('#spReferClose').onclick=()=>$('#spReferDialog').close();
 $('#spReferCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#spReferLink').value);$('#spReferStatus').textContent=spB('Link copied','లింక్ కాపీ అయింది')}catch{$('#spReferLink').select();$('#spReferStatus').textContent=spB('Select and copy the link above','పైన లింక్ కాపీ చేయండి')}};
 $('#spPickupOpen').onclick=()=>{$('#repairMode').value='doorstep';updateRepairDelivery();invalidateRepairBooking();$('#repairDialog').showModal()};
-let spDailyId='',spDailySignature='',spTrendingRows=[],spTrendingSignature='',spTrendingBusy=false;
-const SP_DAY=86400000,SP_IST=19800000;
+let spDailySignature='',spDailyPriceSignature='',spTrendingRows=[],spTrendingSignature='',spTrendingBusy=false,spDealBusy=false;
 function spRenderDaily(){
  if(!catalogReady)return;
- const now=Date.now(),day=Math.floor((now+SP_IST)/SP_DAY),next=(day+1)*SP_DAY-SP_IST;
- const available=items.filter(p=>p.in_stock&&Number(p.price)>0).sort((a,b)=>String(a.id).localeCompare(String(b.id)));
- const flash=available.find(onSale),p=flash||available[day%available.length];
- $('#spDailyDeal').hidden=!p;if(!p)return;
- const deadline=flash?Date.parse(SALE.endsAt):next;
- const signature=JSON.stringify([p.id,p.name,p.photo_path,currentPrice(p),p.price,!!flash,language]);
- if(spDailySignature!==signature){
-  spDailySignature=signature;spDailyId=String(p.id);$('#spDealName').textContent=p.name;
-  const img=$('#spDealPhoto');img.hidden=!p.photo_path;if(p.photo_path){img.src=photoUrl(p);img.alt=p.name;img.onerror=()=>img.hidden=true}
-  const out=$('#spDealPrice');out.replaceChildren(document.createTextNode(price(currentPrice(p))));if(flash)out.append(el('del','',price(Number(p.price))));
-  $('#spDealNote').textContent=flash?spB('Active flash sale','ప్రస్తుతం ఫ్లాష్ సేల్'):spB('10% store offer — confirm on WhatsApp','10% స్టోర్ ఆఫర్ — వాట్సాప్‌లో నిర్ధారించుకోండి');
-  $('#spDealTimeLabel').textContent=flash?spB('Offer ends in','ఆఫర్ ముగియడానికి'):spB('Next daily pick in','తదుపరి ప్రొడక్ట్‌కు');
+ const now=Date.now(),deals=items.map(p=>({p,d:dailyDealFor(p,now)})).filter(x=>x.d).sort((a,b)=>Date.parse(a.d.ends_at)-Date.parse(b.d.ends_at)||String(a.p.id).localeCompare(String(b.p.id)));
+ const pricing=JSON.stringify(deals.map(({p,d})=>[p.id,d.offer_price,flashPrice(p)]));
+ if(pricing!==spDailyPriceSignature){spDailyPriceSignature=pricing;render();}
+ const section=$('#spDailyDeal'),track=$('#spDealTrack');section.hidden=!deals.length;$('.daily-nav').hidden=deals.length<2;
+ const signature=JSON.stringify([language,deals.map(({p,d})=>[p.id,p.name,p.photo_path,p.price,d.offer_price,d.ends_at,flashPrice(p)])]);
+ if(signature!==spDailySignature){
+  spDailySignature=signature;track.replaceChildren();
+  for(const {p,d} of deals){
+   const card=el('article','growth-deal'),info=el('div');
+   if(p.photo_path){const img=el('img');img.src=photoUrl(p);img.alt=p.name;img.loading='lazy';img.onerror=()=>img.replaceWith(el('div','no-photo',spB('No photo','ఫోటో లేదు')));card.append(img);}else card.append(el('div','no-photo',spB('No photo','ఫోటో లేదు')));
+   const quote=el('div','growth-price',price(currentPrice(p)));quote.append(el('del','',price(p.price)));
+   const note=el('p','',flashPrice(p)<Number(d.offer_price)?spB('Lower flash price applies now','ప్రస్తుతం ఫ్లాష్ ధర వర్తిస్తుంది'):spB('Save ','ఆదా ')+price(Number(p.price)-Number(d.offer_price)));
+   const timer=el('span','growth-timer');timer.dataset.deadline=d.ends_at;const view=el('button','',spB('View / order','చూడండి / ఆర్డర్'));view.type='button';view.onclick=()=>{const fresh=items.find(x=>String(x.id)===String(p.id)&&x.in_stock);if(fresh)openDetails(fresh)};
+   info.append(el('h3','',p.name),quote,note,el('small','',spB('Daily deal ends in','ఆఫర్ ముగియడానికి')),el('br'),timer,view);card.append(info);track.append(card);
+  }
  }
- const n=Math.max(0,Math.ceil((deadline-now)/1000));$('#spDealTimer').textContent=[Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');
+ for(const timer of track.querySelectorAll('[data-deadline]')){const n=Math.max(0,Math.ceil((Date.parse(timer.dataset.deadline)-now)/1000));timer.textContent=[Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');}
 }
-$('#spDealView').onclick=()=>{const p=items.find(x=>String(x.id)===spDailyId&&x.in_stock);if(p)openDetails(p)};
+$('#spDealPrev').onclick=()=>$('#spDealTrack').scrollBy({left:-$('#spDealTrack').clientWidth*.85,behavior:'smooth'});
+$('#spDealNext').onclick=()=>$('#spDealTrack').scrollBy({left:$('#spDealTrack').clientWidth*.85,behavior:'smooth'});
+async function spLoadDeals(){
+ if(!db||!catalogReady||spDealBusy||document.hidden)return;spDealBusy=true;
+ try{const {data,error}=await db.from('sp_daily_deals').select('product_id,enabled,offer_price,starts_at,ends_at').eq('enabled',true);if(error)throw error;spDeals=Array.isArray(data)?data:[];}catch{spDeals=[];}finally{spDealBusy=false;spRenderDaily();}
+}
+setInterval(spLoadDeals,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)spLoadDeals()});
 function spRenderTrending(){
  if(!catalogReady)return;
  const rows=spTrendingRows.map(r=>items.find(p=>String(p.id)===String(r.product_id)&&p.in_stock)).filter(Boolean).slice(0,8);
@@ -821,4 +837,4 @@ async function refreshStock(){if(!catalogReady||catalogRefreshing||!db||document
 setInterval(refreshStock,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshStock()});
 
-search.addEventListener("input",render);buildCategories();start().then(async()=>{spLoadReviews();if(!catalogReady)return;trackVisit().finally(refreshVisitorCount);spLoadTrending();spRenderDaily();checkRestock();await refreshPromotions();const id=new URLSearchParams(location.search).get("product");const p=items.find(p=>String(p.id)===id);if(p)openDetails(p)});</script></body></html>
+search.addEventListener("input",render);buildCategories();start().then(async()=>{spLoadReviews();if(!catalogReady)return;trackVisit().finally(refreshVisitorCount);spLoadTrending();await spLoadDeals();checkRestock();await refreshPromotions();const id=new URLSearchParams(location.search).get("product");const p=items.find(p=>String(p.id)===id);if(p)openDetails(p)});</script></body></html>
