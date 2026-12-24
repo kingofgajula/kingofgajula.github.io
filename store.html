@@ -158,7 +158,7 @@
 <button type="submit" id="spReviewSend">Submit review</button><p id="spReviewSubmitStatus" role="status" aria-live="polite"></p>
 </form></dialog><dialog id="spWelcomeDialog" class="growth-dialog" aria-labelledby="spWelcomeHeading"><div class="cart-head"><h2 id="spWelcomeHeading">First Order Offer</h2><button class="secondary" id="spWelcomeClose" type="button" aria-label="Close">✕</button></div><h3 id="spWelcomeDialogAmount">10% OFF + ₹10 cashback</h3><p id="spWelcomeRules">Use the code FIRST10 in your WhatsApp order. First completed purchase only; shop verifies eligibility. Cashback of ₹10 is confirmed and paid by the shop after order completion. No stacking with other offers. Existing listed prices are unchanged until the shop confirms.</p><span class="growth-code">FIRST10</span><button id="spWelcomeClaim" type="button">Claim &amp; explore products</button><p id="spWelcomeStatus" role="status"></p></dialog>
 <dialog id="spReferDialog" class="growth-dialog" aria-labelledby="spReferHeading"><div class="cart-head"><h2 id="spReferHeading">Refer &amp; Earn</h2><button class="secondary" id="spReferClose" type="button" aria-label="Close">✕</button></div><p id="spReferRules">Share this referral link with friends. Their order will include your code. The shop verifies first completed orders and confirms rewards on WhatsApp. Keep your code for claims.</p><span class="growth-code" id="spReferCode"></span><label id="spReferLinkLabel" for="spReferLink">Your referral link</label><input id="spReferLink" readonly aria-label="Your referral link" style="width:100%"><button id="spReferCopy" type="button">Copy link</button><a id="spReferShare" class="btn whatsapp" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><a id="spReferClaim" class="btn secondary" target="_blank" rel="noopener noreferrer">Ask about my reward</a><p id="spReferStatus" role="status"></p></dialog>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>window.STORE_CONFIG = {url: "https://ebjdingkpboaeketmcxo.supabase.co", key: "sb_publishable_O66cT9URMI3BHmLgNaEh7Q_dSYzYqUF", whatsapp:"919705508587"};</script><script>// Owner settings: enable only after setting a genuine offer and fixed start/end dates.
+<dialog id="spRequestDialog" class="growth-dialog" aria-labelledby="spRequestTitle"><div class="cart-head"><h2 id="spRequestTitle">Submit request</h2><button type="button" id="spRequestClose" class="secondary" aria-label="Close">✕</button></div><form id="spRequestForm" class="repair-form"><div id="spRequestPreview" class="growth-note" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:190px;overflow:auto"></div><label id="spRequestNameLabel">Your name<input id="spRequestName" maxlength="80" autocomplete="name" required></label><label id="spRequestPhoneLabel">Mobile number (10 digits)<input type="tel" id="spRequestPhone" pattern="[0-9]{10}" minlength="10" maxlength="10" inputmode="numeric" autocomplete="tel-national" required></label><p class="muted" id="spRequestPrivacy">Your details will be sent to the shop for this request, not displayed publicly. The shop confirms availability, charges and payment. Photos are sent separately through WhatsApp.</p><button type="submit" id="spRequestSave">Submit request</button></form><p id="spRequestStatus" role="status" aria-live="polite"></p><a class="btn whatsapp" id="spRequestWhatsApp" hidden target="_blank" rel="noopener noreferrer">Continue to WhatsApp</a><button id="spRequestShare" type="button" hidden>Share photos &amp; request</button><button id="spRequestFallback" class="secondary" type="button" hidden>Continue without saving request</button></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>window.STORE_CONFIG = {url: "https://ebjdingkpboaeketmcxo.supabase.co", key: "sb_publishable_O66cT9URMI3BHmLgNaEh7Q_dSYzYqUF", whatsapp:"919705508587"};</script><script>// Owner settings: enable only after setting a genuine offer and fixed start/end dates.
 // Empty productNames applies to every in-stock product. No database prices are changed.
 const SALE = { enabled:false, title:"Flash sale", startsAt:"", endsAt:"", percentOff:0, fixedPrice:null, productId:"" };
 const cfg=window.STORE_CONFIG, status=document.querySelector('#status'), grid=document.querySelector('#products'), search=document.querySelector('#search'), category=document.querySelector('#category');
@@ -239,14 +239,13 @@ $('#glassClose').onclick=()=>$('#glassOrderDialog').close();
 $('#glassOrderDialog').addEventListener('close',resetGlass);
 $('#glassWhatsApp').onclick=()=>{
  const message=glassOrderMessage(true);if(!message)return;
- trackEvent('whatsapp_click',glassProductId);window.open(contactUrl(message),'_blank','noopener noreferrer');
+ spOpenRequest('order',message,glassRows.flatMap(r=>r.files));
  if(glassRows.some(r=>r.files.length))$('#glassStatus').textContent=glassText('Please attach the selected phone photos in the shop WhatsApp chat before sending.','పంపే ముందు షాప్ వాట్సాప్ చాట్‌లో ఎంచుకున్న ఫోటోలు జత చేయండి.');
 };
 $('#glassForm').onsubmit=async e=>{
  e.preventDefault();const files=glassRows.flatMap(r=>r.files),message=glassOrderMessage();if(!message)return;
  if(!shareableGlassFiles(files)){$('#glassStatus').textContent=glassText('Use the shop WhatsApp button and attach the photos in chat.','షాప్ వాట్సాప్ బటన్ ద్వారా ఫోటోలు జత చేయండి.');return;}
- try{await navigator.share({files,text:message});trackEvent('whatsapp_click',glassProductId);$('#glassStatus').textContent=glassText('Check that the order text and photos were sent to the shop.','ఆర్డర్ మరియు ఫోటోలు షాప్‌కు పంపారో చూసుకోండి.');}
- catch(err){if(err.name!=='AbortError')$('#glassStatus').textContent=glassText('Sharing unavailable. Open shop WhatsApp and attach the photos manually.','షేరింగ్ అందుబాటులో లేదు. షాప్ వాట్సాప్‌లో ఫోటోలు జత చేయండి.');}
+ spOpenRequest('order',message,files);
 };
 let toastTimer;
 function toast(msg){$('#toast').textContent=msg;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,2400)}
@@ -268,7 +267,7 @@ function render(){
  info.append(el('div','category',p.category),el('h3','',p.name),quote,el('div',p.in_stock?'stock':'stock out',p.in_stock?tr('stock'):tr('out')));
  if(p.description)info.append(el('p','desc',p.description));
  const buttons=el('div','card-buttons'),add=el('button','secondary',tr('add'));add.disabled=!p.in_stock;add.onclick=()=>{cart[id]=Math.min(99,(Number(cart[id])||0)+1);saveLocal('sp_cart_v1',cart);updateCart();toast('Added to your cart')};
- const order=el('a','btn whatsapp',p.in_stock?tr('order'):tr('ask'));order.href=contactUrl('Hello Sri Parameswara Cell Point! I am interested in '+p.name+' ('+price(currentPrice(p))+'). Please confirm availability, price, and home delivery / Cash on Delivery options.');order.target='_blank';order.rel='noopener noreferrer';if(needsPhoneModel(p)){const message=new URL(order.href).searchParams.get('text');order.href='#glassOrderDialog';order.removeAttribute('target');order.onclick=e=>{e.preventDefault();openGlassOrder([{p,q:1}],message,String(p.id))};}else order.onclick=()=>trackEvent('whatsapp_click',String(p.id));const details=el('button','secondary',tr('details'));details.onclick=()=>openDetails(p);if(p.created_at&&Date.parse(p.created_at)>Date.now()-7*86400000)info.prepend(el('span','new-label',language==='te'?'కొత్తది':'New arrival'));buttons.append(details,add,order);info.append(buttons);card.append(info);grid.append(card);
+ const order=el('a','btn whatsapp',p.in_stock?tr('order'):tr('ask'));order.href=contactUrl('Hello Sri Parameswara Cell Point! I am interested in '+p.name+' ('+price(currentPrice(p))+'). Please confirm availability, price, and home delivery / Cash on Delivery options.');order.target='_blank';order.rel='noopener noreferrer';if(needsPhoneModel(p)){const message=new URL(order.href).searchParams.get('text');order.href='#glassOrderDialog';order.removeAttribute('target');order.onclick=e=>{e.preventDefault();openGlassOrder([{p,q:1}],message,String(p.id))};}else if(p.in_stock)order.onclick=e=>{e.preventDefault();spOpenRequest('order',new URL(order.href).searchParams.get('text'))};else order.onclick=()=>trackEvent('whatsapp_click',String(p.id));const details=el('button','secondary',tr('details'));details.onclick=()=>openDetails(p);if(p.created_at&&Date.parse(p.created_at)>Date.now()-7*86400000)info.prepend(el('span','new-label',language==='te'?'కొత్తది':'New arrival'));buttons.append(details,add,order);info.append(buttons);card.append(info);grid.append(card);
  });updateCart();updateBannerPhotos();renderPromotions();refreshOpenDetail();
 }
 function updateCart(){
@@ -296,7 +295,7 @@ function updateCart(){
    e.preventDefault();address.setCustomValidity('Please enter your delivery address.');address.reportValidity();address.focus();return;
   }
   if(entries.some(({p})=>needsPhoneModel(p))){e.preventDefault();openGlassOrder(entries,baseMessage+cartDeliveryMessage());return;}
-  order.href=contactUrl(baseMessage+cartDeliveryMessage());trackEvent('whatsapp_click');
+  e.preventDefault();spOpenRequest('order',baseMessage+cartDeliveryMessage());
  };
 }
 function updateDeliveryFields(){
@@ -445,7 +444,7 @@ function renderPromotions(){
     for(const p of [bundle.a,bundle.b])cart[keyFor(p)]=(Number(cart[keyFor(p)])||0)+1;
     saveLocal('sp_cart_v1',cart);updateCart();toast('Combo added to cart');
    };
-   const order=el('a','btn whatsapp','WhatsApp');order.href=contactUrl('Hello Sri Parameswara Cell Point! I would like to order the combo: '+bundle.a.name+' + '+bundle.b.name+' ('+price(bundle.amount)+'). Please confirm availability, final price, and home delivery / Cash on Delivery options.');order.target='_blank';order.rel='noopener noreferrer';if([bundle.a,bundle.b].some(needsPhoneModel)){const message=new URL(order.href).searchParams.get('text');order.href='#glassOrderDialog';order.removeAttribute('target');order.onclick=e=>{e.preventDefault();openGlassOrder([{p:bundle.a,q:1},{p:bundle.b,q:1}],message)};}else order.onclick=()=>trackEvent('whatsapp_click');
+   const order=el('a','btn whatsapp','WhatsApp');order.href=contactUrl('Hello Sri Parameswara Cell Point! I would like to order the combo: '+bundle.a.name+' + '+bundle.b.name+' ('+price(bundle.amount)+'). Please confirm availability, final price, and home delivery / Cash on Delivery options.');order.target='_blank';order.rel='noopener noreferrer';if([bundle.a,bundle.b].some(needsPhoneModel)){const message=new URL(order.href).searchParams.get('text');order.href='#glassOrderDialog';order.removeAttribute('target');order.onclick=e=>{e.preventDefault();openGlassOrder([{p:bundle.a,q:1},{p:bundle.b,q:1}],message)};}else order.onclick=e=>{e.preventDefault();spOpenRequest('order',new URL(order.href).searchParams.get('text'))};
    const buttons=el('div','combo-buttons');buttons.append(add,order);card.append(photos,el('h3','',bundle.a.name+' + '+bundle.b.name),costs,el('div','combo-savings','Save '+price(bundle.saving)),buttons);track.append(card);
   }
   track.dataset.signature=signature;track.scrollLeft=previousScroll;
@@ -479,7 +478,7 @@ $('#repairForm').onsubmit=e=>{
  if(!model)return;
  if(doorstep&&!address){$('#repairAddress').setCustomValidity('Please enter your pickup address.');$('#repairAddress').reportValidity();return;}
  const msg='Hello Sri Parameswara Cell Point! Repair booking request:\nMobile: '+model+'\nService: '+issue+'\nService option: '+(doorstep?'Doorstep pickup and return delivery':'Visit shop')+(doorstep?'\nPickup / return address: '+address:'')+(date?'\nPreferred date: '+date:'')+(notes?'\nDetails: '+notes:'')+'\nPlease confirm pickup / service availability, delivery charges (if any), repair estimate and timing.';
- const a=$('#repairLink');a.href=contactUrl(msg);a.hidden=false;$('#repairStatus').textContent=language==='te'?'మీ బుకింగ్ సిద్ధంగా ఉంది. వాట్సాప్ ద్వారా పంపండి.':'Your request is ready. Tap below to send it on WhatsApp.';
+ const a=$('#repairLink');a.href=contactUrl(msg);a.onclick=e=>{e.preventDefault();spOpenRequest('repair',msg)};a.hidden=false;$('#repairStatus').textContent=language==='te'?'మీ బుకింగ్ సిద్ధంగా ఉంది. వాట్సాప్ ద్వారా పంపండి.':'Your request is ready. Tap below to send it on WhatsApp.';
 };
 let installPrompt=null;
 let storeInstallAccepted=false;
@@ -573,7 +572,7 @@ $('#detailAdd').onclick=()=>{if(!detailProduct?.in_stock)return;const id=keyFor(
 $('#detailShare').onclick=()=>detailProduct&&shareProduct(detailProduct);
 $('#detailRestock').onclick=()=>detailProduct&&restockToggle(detailProduct);
 function directProductMessage(p){return 'Hello Sri Parameswara Cell Point! I am interested in '+p.name+' ('+price(currentPrice(p))+'). Please confirm availability, price, and home delivery / Cash on Delivery options.';}
-$('#detailOrder').onclick=e=>{if(!detailProduct)return;if(needsPhoneModel(detailProduct)){e.preventDefault();openGlassOrder([{p:detailProduct,q:1}],directProductMessage(detailProduct),String(detailProduct.id));}else trackEvent('whatsapp_click',String(detailProduct.id));};
+$('#detailOrder').onclick=e=>{if(!detailProduct)return;if(needsPhoneModel(detailProduct)){e.preventDefault();openGlassOrder([{p:detailProduct,q:1}],directProductMessage(detailProduct),String(detailProduct.id));}else if(detailProduct.in_stock){e.preventDefault();spOpenRequest('order',directProductMessage(detailProduct))}else trackEvent('whatsapp_click',String(detailProduct.id));};
 async function loadProductReviews(p){const out=$('#reviewsList');out.replaceChildren(el('p','muted','Loading reviews…'));try{const {data,error}=await db.from('store_reviews').select('display_name,rating,body').eq('product_id',String(p.id)).eq('approved',true).order('created_at',{ascending:false}).limit(30);if(error)throw error;if(detailProduct!==p)return;out.replaceChildren();if(!data.length)out.append(el('p','muted','No published reviews yet.'));for(const r of data){const row=el('div','review-line');row.append(el('strong','',r.display_name+' · '+r.rating+'/5'),el('p','',r.body));out.append(row)}}catch{if(detailProduct===p)out.replaceChildren(el('p','muted','Reviews currently unavailable.'))}}
 $('#reviewForm').onsubmit=async e=>{e.preventDefault();if(!detailProduct)return;const p=detailProduct,b=$('#reviewSubmit');b.disabled=true;try{const display_name=$('#reviewName').value.trim(),body=$('#reviewBody').value.trim();if(!display_name||!body)throw Error('Enter your display name and review.');const {error}=await db.from('store_reviews').insert({product_id:String(p.id),display_name,rating:Number($('#reviewRating').value),body});if(error)throw error;$('#reviewForm').reset();$('#reviewStatus').textContent='Review submitted for owner approval.'}catch(e){$('#reviewStatus').textContent='Could not submit: '+e.message}finally{b.disabled=false}};
 let language=readLocal('sp_language_v1','en');
@@ -769,6 +768,52 @@ async function spLoadTrending(){if(!db||!catalogReady||spTrendingBusy||document.
 setInterval(()=>{spRenderDaily();spRenderTrending()},1000);
 setInterval(spLoadTrending,90000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)spLoadTrending()});
+
+
+/* Request capture: customer explicitly submits before WhatsApp; no payment inferred. */
+let spRequest=null,spRequestBusy=false;
+function spOpenRequest(kind,message,files=[]){
+ if(!message||spRequestBusy)return;
+ spRequest={id:crypto.randomUUID(),kind,message:spGrowthOrderMessage(message),files:[...files],saved:false};
+ const te=language==='te';
+ $('#spRequestTitle').textContent=kind==='repair'?(te?'రిపేర్ బుకింగ్ పంపండి':'Submit repair booking'):(te?'ఆర్డర్ రిక్వెస్ట్ పంపండి':'Submit order request');
+ $('#spRequestPreview').textContent=spRequest.message;
+ $('#spRequestForm').reset();$('#spRequestForm').hidden=false;$('#spRequestSave').disabled=false;
+ $('#spRequestNameLabel').firstChild.textContent=te?'మీ పేరు':'Your name';
+ $('#spRequestPhoneLabel').firstChild.textContent=te?'మొబైల్ నంబర్ (10 అంకెలు)':'Mobile number (10 digits)';
+ $('#spRequestPrivacy').textContent=te?'మీ వివరాలు షాప్‌కు మాత్రమే పంపబడతాయి. ధర, స్టాక్, చెల్లింపు షాప్ నిర్ధారిస్తుంది. ఫోటోలు వాట్సాప్‌లో పంపండి.':'Your details are only sent to the shop for this request. Availability, charges and payment are confirmed by the shop. Send photos separately via WhatsApp.';
+ $('#spRequestSave').textContent=te?'రిక్వెస్ట్ పంపండి':'Submit request';
+ $('#spRequestStatus').textContent='';$('#spRequestWhatsApp').hidden=true;$('#spRequestWhatsApp').removeAttribute('href');
+ $('#spRequestShare').hidden=true;$('#spRequestFallback').hidden=true;$('#spRequestDialog').showModal();
+}
+function spRequestMessage(r,name,phone,saved){
+ return r.message+'\nCustomer: '+name+'\nMobile: '+phone+(saved?'\nRequest ID: '+r.id:'\nRequest not saved online — please enter manually.');
+}
+function spRequestReady(r,name,phone,saved){
+ r.saved=saved;r.fullMessage=spRequestMessage(r,name,phone,saved);
+ const a=$('#spRequestWhatsApp');a.href=contactUrl(r.fullMessage);a.hidden=false;
+ a.textContent=language==='te'?'వాట్సాప్‌లో కొనసాగించండి':'Continue to WhatsApp';
+ $('#spRequestShare').hidden=!shareableGlassFiles(r.files);
+ $('#spRequestStatus').textContent=(saved?(language==='te'?'రిక్వెస్ట్ సేవ్ అయింది. ID: ':'Request saved. ID: ')+r.id:(language==='te'?'ఆన్‌లైన్‌లో సేవ్ కాలేదు. వాట్సాప్‌లో పంపండి.':'Not saved online; send via WhatsApp.'))+(r.files.length?' '+(language==='te'?'ఫోటోలు వాట్సాప్‌లో జత చేయండి.':'Attach photos in the shop WhatsApp chat, or use Share photos.'):'');
+ $('#spRequestForm').hidden=true;$('#spRequestFallback').hidden=true;
+}
+$('#spRequestClose').onclick=()=>{if(!spRequestBusy)$('#spRequestDialog').close()};
+$('#spRequestDialog').addEventListener('cancel',e=>{if(spRequestBusy)e.preventDefault()});
+$('#spRequestDialog').addEventListener('close',()=>{spRequest=null});
+$('#spRequestForm').onsubmit=async e=>{
+ e.preventDefault();if(!spRequest||spRequestBusy||spRequest.saved)return;
+ const r=spRequest,name=$('#spRequestName').value.trim(),phone=$('#spRequestPhone').value.trim();
+ if(!name||!/^[0-9]{10}$/.test(phone))return;
+ if(r.message.length>12000){$('#spRequestStatus').textContent='Order too long for online submission. Please split it or continue through WhatsApp.';$('#spRequestFallback').hidden=false;return}
+ spRequestBusy=true;$('#spRequestSave').disabled=true;$('#spRequestFallback').hidden=true;
+ $('#spRequestStatus').textContent=language==='te'?'సేవ్ అవుతోంది…':'Saving request…';
+ try{if(!db)throw Error('Unavailable');const {data,error}=await db.rpc('sp_submit_customer_request',{p_id:r.id,p_kind:r.kind,p_customer_name:name,p_phone:phone,p_details:r.message});if(error||String(data)!==r.id)throw Error('Could not confirm saving');spRequestReady(r,name,phone,true)}
+ catch{$('#spRequestStatus').textContent=language==='te'?'సేవ్ అయినట్లు నిర్ధారణ రాలేదు. మళ్లీ ప్రయత్నించండి లేదా వాట్సాప్ పంపండి.':'Could not confirm saving. Retry safely or continue through WhatsApp (may require manual entry).';$('#spRequestFallback').hidden=false}
+ finally{spRequestBusy=false;$('#spRequestSave').disabled=false}
+};
+$('#spRequestFallback').onclick=()=>{if(!spRequest||spRequestBusy||!$('#spRequestForm').reportValidity())return;spRequestReady(spRequest,$('#spRequestName').value.trim(),$('#spRequestPhone').value.trim(),false)};
+$('#spRequestWhatsApp').onclick=()=>trackEvent('whatsapp_click');
+$('#spRequestShare').onclick=async()=>{const r=spRequest;if(!r?.fullMessage||!shareableGlassFiles(r.files))return;try{await navigator.share({files:r.files,text:r.fullMessage});trackEvent('whatsapp_click')}catch(e){if(e.name!=='AbortError')$('#spRequestStatus').textContent='Share failed. Open WhatsApp and attach photos manually.'}};
 
 applyTheme();applyLanguage();spGrowthLanguage();
 let catalogRefreshing=false;
