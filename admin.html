@@ -7,7 +7,7 @@
 <div class="ops-metrics" id="spOpsMetrics"><div class="ops-card"><small>Order requests</small><b id="spOpsOrders">—</b></div><div class="ops-card"><small>Repair bookings</small><b id="spOpsRepairs">—</b></div><div class="ops-card income"><small>Total monthly revenue</small><b id="spOpsIncome">—</b></div><div class="ops-card"><small>New / confirmed</small><b id="spOpsPending">—</b></div><div class="ops-card"><small>Completed / cancelled</small><b id="spOpsComplete">—</b></div><div class="ops-card income"><small>Orders / repair revenue</small><b id="spOpsBreakdown">—</b></div></div>
 <p id="spOpsStatus" role="status" aria-live="polite" class="ops-note"></p>
 <form id="spOpsManual" class="form" hidden><h3 class="full">Add offline or WhatsApp request</h3><label>Type<select id="spManualKind"><option value="order">Product order</option><option value="repair">Mobile repair</option></select></label><label>Received date (IST)<input id="spManualDate" type="date" required></label><label>Customer name<input id="spManualName" required maxlength="80"></label><label>10-digit phone<input id="spManualPhone" type="tel" pattern="[0-9]{10}" required maxlength="10"></label><label class="full">Products / repair details<textarea id="spManualDetails" required maxlength="12000" rows="3"></textarea></label><div class="full actions"><button type="submit" id="spManualSave">Save request</button><button type="button" class="secondary" id="spManualCancel">Cancel</button></div></form>
-<div id="spOpsRecords"></div><div class="ops-pages"><button type="button" class="secondary" id="spOpsPrev">Previous</button><small id="spOpsPage"></small><button type="button" class="secondary" id="spOpsNext">Next</button></div></section><section class="panel" id="dailyDealsAdmin"><div class="actions"><h2 class="grow">Deal of the Day</h2><button type="button" class="secondary" id="dailyRefresh">Refresh</button></div><p class="muted">Add multiple products, each with its own fixed offer price and timer. Original prices stay unchanged. If flash and daily deals overlap, the lower price applies; no coupon or combo stacking.</p><p id="dailyNotice" role="status" aria-live="polite">Loading daily deals…</p><h3 id="dailyFormTitle">Add daily deal</h3><form class="form" id="dailyForm"><label class="full">Product<select id="dailyProduct" required></select></label><label>Offer price (₹)<input id="dailyPrice" type="number" step=".01" min=".01" required></label><label>Start time (IST)<input id="dailyStart" type="datetime-local" required></label><label>End time (IST)<input id="dailyEnd" type="datetime-local" required></label><div class="full actions"><button id="dailySave" disabled>Add deal</button><button type="button" id="dailyClear" class="secondary">Clear / New deal</button></div></form><h3>Saved daily deals</h3><div id="dailyList" class="combo-admin-list"></div></section><section class="panel" id="flashAdmin"><h2>⚡ Flash Sale</h2><p class="muted">Offer on one product only. The original product price will stay unchanged.</p><div class="status" id="flashNotice" role="status">Loading flash sale settings…</div><form id="flashForm" class="form"><label class="full">Select one product<select id="flashProduct" required disabled><option value="">Choose product</option></select></label><label>Offer type<select id="flashMode"><option value="percent">Percentage</option><option value="fixed">Fixed offer price (₹)</option></select></label><label id="fixedField" hidden>Fixed offer price (₹)<input id="flashFixed" type="number" min=".01" step=".01"></label><label id="percentField">Discount (%)<input id="flashDiscount" type="number" min="1" max="99" step="1" value="10" required></label><label>Start time (IST)<input id="flashStart" type="datetime-local" required></label><label>End time (IST)<input id="flashEnd" type="datetime-local" required></label><div class="full status" id="flashPreview">Choose a product to preview the price.</div><div class="full actions"><button id="flashSave" disabled>Activate / Save Sale</button><button type="button" class="danger" id="flashStop" disabled>Stop Sale</button></div></form></section>
+<div id="spOpsRecords"></div><div class="ops-pages"><button type="button" class="secondary" id="spOpsPrev">Previous</button><small id="spOpsPage"></small><button type="button" class="secondary" id="spOpsNext">Next</button></div></section><section class="panel" id="dailyDealsAdmin"><div class="actions"><h2 class="grow">Deal of the Day</h2><button type="button" class="secondary" id="dailyRefresh">Refresh</button></div><p class="muted">Add multiple products, each with its own fixed offer price and timer. Original prices stay unchanged. If flash and daily deals overlap, the lower price applies; no coupon or combo stacking.</p><p id="dailyNotice" role="status" aria-live="polite">Loading daily deals…</p><h3 id="dailyFormTitle">Add daily deal</h3><form class="form" id="dailyForm"><label class="full">Product<select id="dailyProduct" required></select></label><label>Offer price (₹)<input id="dailyPrice" type="number" step=".01" min=".01" required></label><label>Start time (IST)<input id="dailyStart" type="datetime-local" required></label><label>End time (IST)<input id="dailyEnd" type="datetime-local" required></label><div class="full actions"><button id="dailySave" disabled>Add deal</button><button type="button" id="dailyClear" class="secondary">Clear / New deal</button></div></form><h3>Saved daily deals</h3><div id="dailyList" class="combo-admin-list"></div></section><section class="panel" id="flashAdmin"><h2>⚡ Flash Sale</h2><p class="muted">Add multiple products independently. Each has its own price or percentage discount and start/end time. Original prices stay unchanged.</p><div class="status" id="flashNotice" role="status">Loading flash sale settings…</div><h3 id="flashFormTitle">Add flash sale</h3><form id="flashForm" class="form"><label class="full">Select one product<select id="flashProduct" required disabled><option value="">Choose product</option></select></label><label>Offer type<select id="flashMode"><option value="percent">Percentage</option><option value="fixed">Fixed offer price (₹)</option></select></label><label id="fixedField" hidden>Fixed offer price (₹)<input id="flashFixed" type="number" min=".01" step=".01"></label><label id="percentField">Discount (%)<input id="flashDiscount" type="number" min="1" max="99" step="1" value="10" required></label><label>Start time (IST)<input id="flashStart" type="datetime-local" required></label><label>End time (IST)<input id="flashEnd" type="datetime-local" required></label><div class="full status" id="flashPreview">Choose a product to preview the price.</div><div class="full actions"><button id="flashSave" disabled>Add flash sale</button><button type="button" class="secondary" id="flashClear">Clear / New sale</button><button type="button" class="secondary" id="flashRefresh">Refresh list</button></div></form><h3>Saved flash sales</h3><div id="flashList" class="combo-admin-list"></div></section>
 <section class="panel"><h2>Coupons &amp; Combo Offers</h2><div class="status" id="promoNotice" role="status">Loading promotions…</div>
 <form class="form" id="couponForm"><label class="full" style="display:flex;align-items:center;gap:8px"><input style="width:auto" type="checkbox" id="couponEnabled"> Enable coupon</label><label>Coupon code<input id="couponCode" maxlength="24" placeholder="SP10"></label><label>Discount (%)<input id="couponPercent" type="number" min="1" max="99" step="1" value="5"></label><label>Minimum original-price cart subtotal (₹)<input id="couponMin" type="number" min="0" step=".01" value="0"></label><div class="full"><button data-promo-save disabled>Save coupon</button></div></form>
 <hr style="margin:24px 0;border:0;border-top:1px solid #dfe7f1">
@@ -52,37 +52,56 @@ const flashSay=s=>$('flashNotice').textContent=s;
 const toIST=t=>new Date(new Date(t).getTime()+330*60000).toISOString().slice(0,16);
 const fromIST=t=>new Date(t+':00+05:30');
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(n);
-let flashReady=false;
+let flashReady=false,flashRows=[],flashEditing=null,flashBusy=false;
 function flashPreview(){
- const p=rows.find(p=>String(p.id)===$('flashProduct').value),d=Number($('flashDiscount').value),fixed=$('flashMode').value==='fixed',f=Number($('flashFixed').value);$('fixedField').hidden=!fixed;$('percentField').hidden=fixed;$('flashFixed').disabled=!fixed;$('flashDiscount').disabled=fixed;
- $('flashPreview').textContent=p&&(fixed?f>0&&f<Number(p.price):d>=1&&d<=99)?money(p.price)+' → '+money(fixed?f:Math.round(Number(p.price)*(100-d))/100):'Choose an in-stock product and enter a valid lower price.';
+ const p=rows.find(p=>String(p.id)===$('flashProduct').value),d=Number($('flashDiscount').value),fixed=$('flashMode').value==='fixed',f=Number($('flashFixed').value),amount=fixed?f:Math.round(Number(p?.price)*(100-d))/100;
+ $('fixedField').hidden=!fixed;$('percentField').hidden=fixed;$('flashFixed').disabled=!fixed;$('flashDiscount').disabled=fixed;$('flashFixed').required=fixed;
+ $('flashPreview').textContent=p&&amount>0&&amount<Number(p.price)&&(fixed?true:Number.isInteger(d)&&d>=1&&d<=99)?money(p.price)+' → '+money(amount):'Choose an in-stock product and enter a valid lower price.';
 }
 for(const id of ['flashProduct','flashDiscount','flashFixed','flashMode'])$(id).addEventListener('input',flashPreview);
-async function loadFlash(){
- flashReady=false;$('flashProduct').disabled=$('flashSave').disabled=$('flashStop').disabled=true;
+function fillFlashSelect(selected=''){
  const select=$('flashProduct');select.replaceChildren(new Option('Choose product',''));
  for(const p of rows.filter(p=>p.in_stock&&Number(p.price)>0).sort((a,b)=>a.name.localeCompare(b.name)))select.append(new Option(p.name+' — '+money(p.price),String(p.id)));
- try{
- const {data,error}=await db.from('store_flash_sale').select('*').eq('id',1).maybeSingle();if(error)throw error;
- select.value=data?.product_id||'';$('flashDiscount').value=data?.percent_off||10;$('flashMode').value=data?.fixed_price!=null?'fixed':'percent';$('flashFixed').value=data?.fixed_price??'';
- $('flashStart').value=data?.starts_at?toIST(data.starts_at):toIST(Date.now());
- $('flashEnd').value=data?.ends_at?toIST(data.ends_at):toIST(Date.now()+86400000);
- flashReady=true;select.disabled=$('flashSave').disabled=false;$('flashStop').disabled=!data?.enabled;
- const name=rows.find(p=>String(p.id)===data?.product_id)?.name||'Unavailable product';
- const now=Date.now();flashSay(data?.enabled?(Date.parse(data.ends_at)<=now?'Expired: ':Date.parse(data.starts_at)>now?'Scheduled: ':'Active: ')+name+' · '+(data.fixed_price!=null?money(data.fixed_price):data.percent_off+'% OFF'):'No active flash sale.');
- flashPreview();
- }catch(e){flashSay('Flash Sale database setup is required or unavailable: '+e.message)}
+ if(selected&&![...select.options].some(x=>x.value===selected))select.append(new Option('Unavailable product',selected));select.value=selected;
 }
-$('flashForm').onsubmit=async e=>{
- e.preventDefault();if(!owner||!flashReady)return;
- const p=rows.find(p=>String(p.id)===$('flashProduct').value),fixed=$('flashMode').value==='fixed'?Number($('flashFixed').value):null,discount=fixed===null?Number($('flashDiscount').value):Math.max(1,Math.min(99,Math.round((1-fixed/Number(p?.price))*100))),start=fromIST($('flashStart').value),end=fromIST($('flashEnd').value);
- if(!p||!p.in_stock||Number(p.price)<=0||(fixed!==null&&(!Number.isFinite(fixed)||fixed<=0||fixed>=Number(p.price)))||!Number.isInteger(discount)||discount<1||discount>99||!Number.isFinite(+start)||!Number.isFinite(+end)||end<=start||end<=Date.now()){flashSay('Choose a valid in-stock product, discount (1–99%) and future end time after the start.');return}
- $('flashSave').disabled=$('flashStop').disabled=true;
- try{const {error}=await db.from('store_flash_sale').upsert({id:1,enabled:true,product_id:String(p.id),percent_off:discount,fixed_price:fixed,starts_at:start.toISOString(),ends_at:end.toISOString()},{onConflict:'id'});if(error)throw error;await loadFlash();flashSay('Saved: '+p.name+' · '+(fixed!==null?money(fixed):discount+'% off')+'. Customers will see the update shortly.')}catch(err){flashSay('Could not save: '+err.message);$('flashSave').disabled=$('flashStop').disabled=false}
-};
-$('flashStop').onclick=async()=>{
- if(!owner||!flashReady)return;$('flashSave').disabled=$('flashStop').disabled=true;
- try{const {error}=await db.from('store_flash_sale').update({enabled:false}).eq('id',1);if(error)throw error;await loadFlash();flashSay('Flash sale stopped. Original prices restored.')}catch(err){flashSay('Could not stop: '+err.message);$('flashSave').disabled=$('flashStop').disabled=false}
+function clearFlash(){
+ flashEditing=null;fillFlashSelect();$('flashProduct').disabled=!flashReady;$('flashMode').value='percent';$('flashDiscount').value=10;$('flashFixed').value='';$('flashStart').value=toIST(Date.now());$('flashEnd').value=toIST(Date.now()+86400000);$('flashFormTitle').textContent='Add flash sale';$('flashSave').textContent='Add flash sale';flashPreview();
+}
+function editFlash(d){
+ flashEditing=String(d.product_id);fillFlashSelect(flashEditing);$('flashProduct').disabled=true;$('flashMode').value=d.fixed_price!=null?'fixed':'percent';$('flashDiscount').value=d.percent_off;$('flashFixed').value=d.fixed_price??'';$('flashStart').value=toIST(d.starts_at);$('flashEnd').value=toIST(d.ends_at);$('flashFormTitle').textContent='Edit flash sale';$('flashSave').textContent='Save & enable';flashPreview();$('flashForm').scrollIntoView({behavior:'smooth'});
+}
+function renderFlashList(){
+ const list=$('flashList');list.replaceChildren();
+ if(!flashRows.length)list.append(node('p','No saved flash sales.','muted'));
+ for(const d of flashRows){
+  const p=rows.find(x=>String(x.id)===String(d.product_id)),now=Date.now(),amount=d.fixed_price!=null?Number(d.fixed_price):Math.round(Number(p?.price)*(100-Number(d.percent_off)))/100,state=!d.enabled?'Stopped':Date.parse(d.ends_at)<=now?'Expired':!p?.in_stock||!(amount>0&&amount<Number(p.price))?'Unavailable':Date.parse(d.starts_at)>now?'Scheduled':'Active';
+  const line=node('div','','combo-admin-row'),info=node('div','','combo-info'),actions=node('div','','actions');
+  info.append(node('strong',p?.name||'Deleted product'),node('div',(d.fixed_price!=null?money(d.fixed_price):d.percent_off+'% OFF')+' · '+state,'muted'),node('div',toIST(d.starts_at).replace('T',' ')+' → '+toIST(d.ends_at).replace('T',' ')+' IST','muted'));
+  const edit=node('button','Edit','secondary'),stop=node('button','Stop','secondary'),del=node('button','Delete','danger');edit.disabled=del.disabled=flashBusy;stop.disabled=flashBusy||!d.enabled;
+  edit.onclick=()=>editFlash(d);stop.onclick=()=>mutateFlash(()=>db.from('sp_flash_sales').update({enabled:false}).eq('product_id',d.product_id).select('product_id').single(),'Flash sale stopped.');del.onclick=()=>{if(confirm('Delete only this flash sale?'))mutateFlash(()=>db.from('sp_flash_sales').delete().eq('product_id',d.product_id).select('product_id').single(),'Flash sale deleted.')};
+  actions.append(edit,stop,del);line.append(info,actions);list.append(line);
+ }
+}
+async function loadFlash(){
+ if(!owner||flashBusy)return;flashReady=false;$('flashProduct').disabled=$('flashSave').disabled=true;
+ try{const {data,error}=await db.from('sp_flash_sales').select('*').order('ends_at');if(error)throw error;flashRows=data||[];flashReady=true;clearFlash();flashSay(flashRows.length+' saved flash sales.');}
+ catch(e){flashRows=[];flashSay('Run multiple_flash_sales.sql in Supabase first, or check connection: '+e.message);}
+ $('flashSave').disabled=!flashReady;renderFlashList();
+}
+async function mutateFlash(action,success){
+ if(!owner||!flashReady||flashBusy)return;flashBusy=true;$('flashSave').disabled=true;renderFlashList();
+ try{const {error}=await action();if(error)throw error;flashBusy=false;await loadFlash();if(flashReady)flashSay(success);}
+ catch(e){flashSay('Could not save: '+e.message);}
+ finally{flashBusy=false;$('flashSave').disabled=!flashReady;renderFlashList();}
+}
+$('flashRefresh').onclick=loadFlash;$('flashClear').onclick=()=>{if(!flashBusy)clearFlash()};
+$('flashForm').onsubmit=e=>{
+ e.preventDefault();if(!owner||!flashReady||flashBusy)return;
+ const id=flashEditing||$('flashProduct').value,p=rows.find(p=>String(p.id)===id),fixed=$('flashMode').value==='fixed'?Number($('flashFixed').value):null,discount=fixed===null?Number($('flashDiscount').value):Math.max(1,Math.min(99,Math.round((1-fixed/Number(p?.price))*100))),amount=fixed===null?Math.round(Number(p?.price)*(100-discount))/100:fixed,start=fromIST($('flashStart').value),end=fromIST($('flashEnd').value);
+ if(!p?.in_stock||!Number.isFinite(amount)||amount<=0||amount>=Number(p.price)||!Number.isInteger(discount)||discount<1||discount>99||!Number.isFinite(+start)||!Number.isFinite(+end)||end<=start||end<=Date.now()){flashSay('Choose an in-stock product, a lower price or valid discount, and a future end time.');return}
+ if(!flashEditing&&flashRows.some(x=>String(x.product_id)===id)){flashSay('This product already has a flash sale. Use Edit on its saved row.');return}
+ const payload={product_id:id,enabled:true,percent_off:discount,fixed_price:fixed,starts_at:start.toISOString(),ends_at:end.toISOString()},editing=flashEditing;
+ mutateFlash(()=>editing?db.from('sp_flash_sales').update(payload).eq('product_id',editing).select('product_id').single():db.from('sp_flash_sales').insert(payload).select('product_id').single(),'Flash sale saved. You can add another product.');
 };
 // Daily deals are independent rows, one current/scheduled deal per product.
 let dailyRows=[],dailyEditing=null,dailyReady=false,dailyBusy=false;
