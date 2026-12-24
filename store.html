@@ -98,11 +98,20 @@
 #catalog{scroll-margin-top:8px}
 @media(max-width:680px){.sp-explore-top{margin-top:10px;min-height:48px;padding:11px 13px;font-size:16px}}
 .bottom-nav a .sp-bottom-products-label{font-size:inherit;line-height:inherit;font-weight:inherit;display:inline}
+
+/* Separate offer ticker below delivery services. */
+#spDiscountTicker{margin-top:7px;background:linear-gradient(90deg,#b52224,#d74924);color:#fff;border:0;border-radius:11px}
+#spDiscountTicker .ticker-track{animation-duration:18s}
+#spDiscountTicker .ticker-group{min-width:min(1200px,100vw);justify-content:space-around;font-size:14px}
+#spDiscountTicker .ticker-group span::after{background:#ffe098}
+#spDiscountTicker .ticker-toggle{background:#82141a;color:white}
+@media(max-width:680px){#spDiscountTicker .ticker-group{font-size:13px}}
 </style></head><body><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
 <header class="header"><div class="wrap nav"><a class="brand" href="./store.html"><span class="mark">SP</span><span>Sri Parameswara Cell Point<small>Mobile accessories &amp; service</small></span></a><a class="personal" href="./">Personal site ↗</a><button class="head-cart" type="button" data-action="cart" aria-label="Open cart">Cart <span class="cart-count">0</span></button></div></header>
 <main class="wrap">
 <a class="sp-explore-top" id="spExploreTop" href="#catalog"><span class="sp-explore-icon" aria-hidden="true">🛍</span><span id="spExploreLabel">Explore Products</span><span class="sp-explore-arrow" aria-hidden="true">→</span></a>
 <div id="serviceTicker" class="service-ticker" aria-label="Store services"><div class="ticker-clip"><div class="ticker-track"><div class="ticker-group"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div><div class="ticker-group" aria-hidden="true"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div></div></div><button id="serviceTickerToggle" class="ticker-toggle" type="button" aria-label="Pause services banner" aria-pressed="false">Ⅱ</button></div>
+<div id="spDiscountTicker" class="service-ticker" aria-label="10 percent discount on every product"><div class="ticker-clip"><div class="ticker-track"><div class="ticker-group"><span data-sp-discount>🎉 10% OFF ON EVERY PRODUCT</span><span data-sp-discount-note>Claim your discount when ordering on WhatsApp</span></div><div class="ticker-group" aria-hidden="true"><span data-sp-discount>🎉 10% OFF ON EVERY PRODUCT</span><span data-sp-discount-note>Claim your discount when ordering on WhatsApp</span></div></div></div><button type="button" id="spDiscountToggle" class="ticker-toggle" aria-label="Pause discount banner" aria-pressed="false">Ⅱ</button></div>
 <section class="hero" id="home" aria-label="Store highlights">
 <div class="slides">
  <article class="slide active" data-banner="all"><div class="slide-copy"><p class="eyebrow">YOUR LOCAL MOBILE STORE</p><h1>Everything your phone needs.</h1><p>Explore accessories, chargers and more.</p><a class="hero-btn" href="#catalog">Shop products →</a></div><div class="banner-image"><img alt="" hidden><span class="banner-fallback">📱</span></div></article>
@@ -566,7 +575,17 @@ $('#serviceTickerToggle').onclick=()=>{
  $('#serviceTickerToggle').setAttribute('aria-label',servicesPaused?'Play services banner':'Pause services banner');
  $('#serviceTickerToggle').textContent=servicesPaused?'▶':'Ⅱ';
 };
+let spDiscountPaused=false;
+$('#spDiscountToggle').onclick=()=>{
+ spDiscountPaused=!spDiscountPaused;
+ $('#spDiscountTicker').classList.toggle('is-paused',spDiscountPaused);
+ $('#spDiscountToggle').setAttribute('aria-pressed',String(spDiscountPaused));
+ $('#spDiscountToggle').setAttribute('aria-label',spDiscountPaused?'Play discount banner':'Pause discount banner');
+ $('#spDiscountToggle').textContent=spDiscountPaused?'▶':'Ⅱ';
+};
 function applyServiceLanguage(){
+ document.querySelectorAll('[data-sp-discount]').forEach(x=>x.textContent=language==='te'?'🎉 ప్రతి ప్రొడక్ట్‌పై 10% డిస్కౌంట్':'🎉 10% OFF ON EVERY PRODUCT');
+ document.querySelectorAll('[data-sp-discount-note]').forEach(x=>x.textContent=language==='te'?'వాట్సాప్‌లో ఆర్డర్ చేసేటప్పుడు డిస్కౌంట్ పొందండి':'Claim your discount when ordering on WhatsApp');
  const te=language==='te';
  const words=te?{cod:'క్యాష్ ఆన్ డెలివరీ',repair:'మొబైల్ రిపేర్ — ఇంటి వద్ద పికప్ & డెలివరీ',accessories:'మొబైల్ యాక్సెసరీస్ — హోమ్ డెలివరీ'}:{cod:'Cash on Delivery',repair:'Mobile Repair — Doorstep Pickup & Delivery',accessories:'Mobile Accessories — Home Delivery'};
  document.querySelectorAll('[data-service-text]').forEach(x=>x.textContent=words[x.dataset.serviceText]);
