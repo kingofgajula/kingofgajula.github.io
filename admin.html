@@ -2,6 +2,7 @@
 <header class="header"><div class="wrap nav"><div class="brand"><span class="mark">SP</span><span>Store Admin<small>Sri Parameswara Cell Point</small></span></div><a href="./store.html">View store ↗</a></div></header>
 <main class="wrap"><div class="status" id="notice" role="status">Checking configuration…</div><section id="login" class="panel" hidden><h1>Owner sign in</h1><form id="loginForm" class="form"><label class="full">Email<input id="email" type="email" autocomplete="username" required></label><label class="full">Password<input id="password" type="password" autocomplete="current-password" required></label><div><button>Sign in</button></div></form></section>
 <section id="dashboard" hidden><div class="actions"><h1 class="grow">Manage products</h1><button class="secondary" id="logout">Sign out</button></div>
+<section class="panel" id="spVisitorPanel"><div class="actions"><h2 class="grow">Customer Visitor History</h2><button class="secondary" type="button" id="spVisitorRefresh">Refresh</button></div><strong id="spVisitorSummary">—</strong><p id="spVisitorStatus" class="muted" role="status"></p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;white-space:nowrap;text-align:left" cellpadding="8"><thead><tr><th>Customer</th><th>Email</th><th>Type</th><th>First visit</th><th>Last visit (IST)</th><th>Visits</th></tr></thead><tbody id="spVisitorRows"></tbody></table></div></section>
 <section id="rewardAdmin" class="panel">
 <h2>Digital Rewards / QR Stamps</h2><p class="muted">Four eligible paid purchases earn one free standard tempered glass. Only the signed-in owner can issue or redeem stamps.</p>
 <div class="rewardQrRow"><img src="./SP_Rewards_QR.png" alt="Scan to open SP Rewards"><div><p>Customer registration QR</p><a class="btn secondary" href="./SP_Rewards_QR.png" target="_blank" rel="noopener">Open QR to print</a> <a class="btn secondary" href="./store.html#loyalty" target="_blank" rel="noopener">Open card page</a></div></div>
@@ -32,12 +33,12 @@ const say=s=>{$('notice').textContent=s};
 const node=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
 function clear(){editing=null;$('productForm').reset();$('formTitle').textContent='Add product'}
 async function gate(){
- owner=false;$('dashboard').hidden=true;spClearOps();
+ owner=false;$('dashboard').hidden=true;spClearOps();spClearVisitors();
  const {data:{user},error}=await db.auth.getUser();
  if(error||!user){$('login').hidden=false;say('Sign in with your owner account.');return}
  const {data,error:accessError}=await db.from('store_admins').select('user_id').eq('user_id',user.id).maybeSingle();
  if(accessError||!data){await db.auth.signOut();$('login').hidden=false;say('This account is not authorized to manage the store.');return}
- owner=true;$('login').hidden=true;$('dashboard').hidden=false;say('Signed in securely as '+user.email);await Promise.all([load(),spLoadOps()]);
+ owner=true;$('login').hidden=true;$('dashboard').hidden=false;say('Signed in securely as '+user.email);await Promise.all([load(),spLoadOps(),spLoadVisitors()]);
 }
 async function load(){
  const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
@@ -322,6 +323,42 @@ $('spOpsManual').onsubmit=async e=>{e.preventDefault();if(!owner)return;const na
  const {error}=await db.from('sp_customer_requests').insert(row);if(error)throw error;$('spOpsManual').reset();$('spOpsManual').hidden=true;spOpsManualId=null;spOpsPage=0;await spLoadOps();$('spOpsStatus').textContent='Manual request saved. Mark completed and record amount when paid.'}
  catch{$('spOpsStatus').textContent='Could not save manual record. Refresh before retrying to check for duplicates.'}finally{b.disabled=false}
 };
+
+let spVisitorGeneration=0;
+function spClearVisitors(){
+  spVisitorGeneration++;
+  $('spVisitorRows').replaceChildren();
+  $('spVisitorSummary').textContent='—';
+  $('spVisitorStatus').textContent='';
+}
+async function spLoadVisitors(){
+  if(!owner)return;
+  const gen=++spVisitorGeneration;
+  $('spVisitorStatus').textContent='Loading visitor records…';
+  try{
+    const {data,error}=await db.rpc('sp_admin_customer_visitors_v1');
+    if(error)throw error;
+    if(!owner||gen!==spVisitorGeneration)return;
+    const list=Array.isArray(data)?data:[];
+    $('spVisitorRows').replaceChildren();
+    $('spVisitorSummary').textContent=(list[0]?.total_visitors||0)+' visitors · '+(list[0]?.total_visits||0)+' visits';
+    const format=new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'});
+    for(const row of list){
+      const tr=document.createElement('tr');
+      for(const value of [row.customer_name,row.customer_email||'—',row.signed_in?'Google':'Guest',format.format(new Date(row.first_visit)),format.format(new Date(row.last_visit)),row.visit_count]){
+        const td=document.createElement('td');td.textContent=String(value);tr.append(td);
+      }
+      $('spVisitorRows').append(tr);
+    }
+    $('spVisitorStatus').textContent=list.length?'Showing up to 200 most recent visitor identities. Times: IST.':'No visits recorded yet.';
+  }catch(e){
+    if(!owner||gen!==spVisitorGeneration)return;
+    $('spVisitorRows').replaceChildren();$('spVisitorSummary').textContent='—';
+    $('spVisitorStatus').textContent='Visitor history unavailable. Check owner access and run visitor_history.sql in Supabase.';
+    console.warn(e.message);
+  }
+}
+$('spVisitorRefresh').onclick=spLoadVisitors;
 
 if(!window.supabase||cfg.url.includes('YOUR-PROJECT')||cfg.key.includes('YOUR-'))say('Database not connected yet. Follow the setup guide.');else{db=window.supabase.createClient(cfg.url,cfg.key);gate().catch(e=>say(e.message))}
 </script><script src="./loyalty-admin.js"></script></body></html>

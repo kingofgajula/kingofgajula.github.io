@@ -117,6 +117,10 @@
 <main class="wrap">
 <a class="sp-explore-top" id="spExploreTop" href="#catalog"><span class="sp-explore-icon" aria-hidden="true">🛍</span><span id="spExploreLabel">Explore Products</span><span class="sp-explore-arrow" aria-hidden="true">→</span></a>
 <div class="quick-actions"><button id="repairOpen" class="secondary" style="white-space:normal">🛠 Book Mobile Repair · Doorstep Pickup &amp; Delivery</button></div>
+<section id="spGoogleAccount" style="margin:12px 0;padding:14px;border:1px solid #cdd8e5;border-radius:14px" aria-label="Customer account">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><strong style="flex:1">Customer account</strong><button type="button" id="spGoogleLogin" class="secondary">Sign in with Google</button><button type="button" id="spGoogleLogout" class="secondary" hidden>Sign out</button></div>
+<p id="spGoogleStatus" role="status" style="margin:6px 0;font-size:13px">Guest shopping available.</p>
+<small>Sign-in is optional. When signed in, your Google name and email are saved with visit dates and counts for the store owner. Guest visits use a random browser ID. No Google login is needed to shop.</small></section>
 <div id="serviceTicker" class="service-ticker" aria-label="Store services"><div class="ticker-clip"><div class="ticker-track"><div class="ticker-group"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div><div class="ticker-group" aria-hidden="true"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div></div></div><button id="serviceTickerToggle" class="ticker-toggle" type="button" aria-label="Pause services banner" aria-pressed="false">Ⅱ</button></div>
 <div id="spDiscountTicker" class="service-ticker" aria-label="10 percent discount on every product"><div class="ticker-clip"><div class="ticker-track"><div class="ticker-group"><span data-sp-discount>🎉 10% OFF ON EVERY PRODUCT</span><span data-sp-discount-note>Claim your discount when ordering on WhatsApp</span></div><div class="ticker-group" aria-hidden="true"><span data-sp-discount>🎉 10% OFF ON EVERY PRODUCT</span><span data-sp-discount-note>Claim your discount when ordering on WhatsApp</span></div></div></div><button type="button" id="spDiscountToggle" class="ticker-toggle" aria-label="Pause discount banner" aria-pressed="false">Ⅱ</button></div>
 <section class="hero" id="home" aria-label="Store highlights">
@@ -402,7 +406,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSal
 let db;
 async function start(){
  if(!window.supabase||cfg.url.includes('YOUR-PROJECT')||cfg.key.includes('YOUR-')){status.textContent='Catalog setup is in progress.';return}
- try{db=window.supabase.createClient(cfg.url,cfg.key);const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error)throw error;items=data;catalogReady=true;buildCategories();render();tick();await refreshSale()}catch(e){status.textContent='Products could not load. Please try again later.'}
+ try{db=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"sp-public-catalog-session"}});const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error)throw error;items=data;catalogReady=true;buildCategories();render();tick();await refreshSale()}catch(e){status.textContent='Products could not load. Please try again later.'}
 }
 const prev=document.querySelector('#catPrev'),next=document.querySelector('#catNext');
 function categoryIcon(name){
@@ -882,4 +886,67 @@ async function refreshStock(){if(!catalogReady||catalogRefreshing||!db||document
 setInterval(refreshStock,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshStock()});
 
-search.addEventListener("input",render);buildCategories();start().then(async()=>{spLoadReviews();if(!catalogReady)return;trackVisit().finally(refreshVisitorCount);spLoadTrending();await spLoadDeals();checkRestock();await refreshPromotions();const id=new URLSearchParams(location.search).get("product");const p=items.find(p=>String(p.id)===id);if(p)openDetails(p)});</script><script src="./loyalty-customer.js"></script></body></html>
+search.addEventListener("input",render);buildCategories();start().then(async()=>{spLoadReviews();if(!catalogReady)return;trackVisit().finally(refreshVisitorCount);spLoadTrending();await spLoadDeals();checkRestock();await refreshPromotions();const id=new URLSearchParams(location.search).get("product");const p=items.find(p=>String(p.id)===id);if(p)openDetails(p)});</script><script src="./loyalty-customer.js"></script><script>
+(()=>{
+  const $id=id=>document.getElementById(id);
+  const status=$id('spGoogleStatus'), login=$id('spGoogleLogin'), logout=$id('spGoogleLogout');
+  if(!window.supabase||!window.STORE_CONFIG){status.textContent='Google sign-in unavailable. Shop as guest.';return;}
+  const cfg=window.STORE_CONFIG;
+  const client=window.supabase.createClient(cfg.url,cfg.key,{auth:{
+    storageKey:'sp-store-google-customer-v1',flowType:'pkce',persistSession:true,
+    autoRefreshToken:true,detectSessionInUrl:true
+  }});
+  function readOrCreate(storage,key){
+    try{const old=storage.getItem(key);if(old&&/^[0-9a-f-]{36}$/i.test(old))return old;
+      const id=crypto.randomUUID();storage.setItem(key,id);return id;
+    }catch{return crypto.randomUUID();}
+  }
+  const browserId=readOrCreate(localStorage,'sp_visitor_browser_v1');
+  let visitId=readOrCreate(sessionStorage,'sp_visitor_session_v1');
+  let currentUser=null, previousId=null, pending=null, recordedKey=null;
+  function rotateVisit(){
+    visitId=crypto.randomUUID();recordedKey=null;
+    try{sessionStorage.setItem('sp_visitor_session_v1',visitId);}catch{}
+  }
+  async function record(){
+    const identity=currentUser?.id||'guest', key=visitId+':'+identity;
+    if(recordedKey===key||pending===key)return;
+    pending=key;
+    try{
+      const {error}=await client.rpc('sp_record_customer_visit_v1',{p_browser_id:browserId,p_visit_id:visitId});
+      if(error)throw error;recordedKey=key;
+    }catch(e){console.warn('Visitor history unavailable:',e.message);}
+    finally{if(pending===key)pending=null;}
+  }
+  function show(session){
+    const u=session?.user;
+    const google=u&&(u.app_metadata?.provider==='google'||u.app_metadata?.providers?.includes('google'));
+    currentUser=google?u:null;
+    if(previousId&&previousId!==currentUser?.id)rotateVisit();
+    previousId=currentUser?.id||null;
+    login.hidden=!!currentUser;
+    logout.hidden=!currentUser;
+    status.textContent=currentUser?'Signed in as '+(currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||'Google customer'):'Guest shopping available.';
+    void record();
+  }
+  login.onclick=async()=>{
+    login.disabled=true;
+    status.textContent='Opening Google sign-in…';
+    try{
+      const redirectTo=location.origin+location.pathname;
+      const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo}});
+      if(error)throw error;
+    }catch(e){status.textContent='Google sign-in could not start. Try again or shop as guest.';login.disabled=false;console.warn(e.message);}
+  };
+  logout.onclick=async()=>{
+    logout.disabled=true;
+    try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;show(null);}
+    catch{status.textContent='Could not sign out. Please retry.';}
+    finally{logout.disabled=false;}
+  };
+  client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>show(session),0);});
+  client.auth.getSession().then(({data,error})=>{if(error){status.textContent='Sign-in unavailable. Shop as guest.';return;} show(data.session);}).catch(()=>{status.textContent='Sign-in unavailable. Shop as guest.';});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void record();});
+})();
+
+</script></body></html>
